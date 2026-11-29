@@ -1,0 +1,1154 @@
+﻿[
+    {
+        "id":  2,
+        "count":  4,
+        "description":  "",
+        "link":  "https://deepermail.com/category/blogging/",
+        "name":  "Blogging",
+        "slug":  "blogging",
+        "taxonomy":  "category",
+        "parent":  0,
+        "meta":  [
+
+                 ],
+        "yoast_head":  "\u003c!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ --\u003e\n\u003ctitle\u003eBlogging Archives - Deeper Mail\u003c/title\u003e\n\u003cmeta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" /\u003e\n\u003clink rel=\"canonical\" href=\"https://deepermail.com/category/blogging/\" /\u003e\n\u003cmeta property=\"og:locale\" content=\"en_US\" /\u003e\n\u003cmeta property=\"og:type\" content=\"article\" /\u003e\n\u003cmeta property=\"og:title\" content=\"Blogging Archives - Deeper Mail\" /\u003e\n\u003cmeta property=\"og:url\" content=\"https://deepermail.com/category/blogging/\" /\u003e\n\u003cmeta property=\"og:site_name\" content=\"Deeper Mail\" /\u003e\n\u003cmeta name=\"twitter:card\" content=\"summary_large_image\" /\u003e\n\u003cscript type=\"application/ld+json\" class=\"yoast-schema-graph\"\u003e{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/deepermail.com\\/category\\/blogging\\/\",\"url\":\"https:\\/\\/deepermail.com\\/category\\/blogging\\/\",\"name\":\"Blogging Archives - Deeper Mail\",\"isPartOf\":{\"@id\":\"https:\\/\\/deepermail.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/deepermail.com\\/category\\/blogging\\/#breadcrumb\"},\"inLanguage\":\"en-US\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/deepermail.com\\/category\\/blogging\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/deepermail.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blogging\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/deepermail.com\\/#website\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"name\":\"Deeper Mail\",\"description\":\"Deeper Mail: Grow Your Business with Effective Email Marketing.\",\"publisher\":{\"@id\":\"https:\\/\\/deepermail.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/deepermail.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/deepermail.com\\/#organization\",\"name\":\"Deeper Mail\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"contentUrl\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"width\":500,\"height\":500,\"caption\":\"Deeper Mail\"},\"image\":{\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\"}}]}\u003c/script\u003e\n\u003c!-- / Yoast SEO plugin. --\u003e",
+        "yoast_head_json":  {
+                                "title":  "Blogging Archives - Deeper Mail",
+                                "robots":  {
+                                               "index":  "index",
+                                               "follow":  "follow",
+                                               "max-snippet":  "max-snippet:-1",
+                                               "max-image-preview":  "max-image-preview:large",
+                                               "max-video-preview":  "max-video-preview:-1"
+                                           },
+                                "canonical":  "https://deepermail.com/category/blogging/",
+                                "og_locale":  "en_US",
+                                "og_type":  "article",
+                                "og_title":  "Blogging Archives - Deeper Mail",
+                                "og_url":  "https://deepermail.com/category/blogging/",
+                                "og_site_name":  "Deeper Mail",
+                                "twitter_card":  "summary_large_image",
+                                "schema":  {
+                                               "@context":  "https://schema.org",
+                                               "@graph":  [
+                                                              {
+                                                                  "@type":  "CollectionPage",
+                                                                  "@id":  "https://deepermail.com/category/blogging/",
+                                                                  "url":  "https://deepermail.com/category/blogging/",
+                                                                  "name":  "Blogging Archives - Deeper Mail",
+                                                                  "isPartOf":  {
+                                                                                   "@id":  "https://deepermail.com/#website"
+                                                                               },
+                                                                  "breadcrumb":  {
+                                                                                     "@id":  "https://deepermail.com/category/blogging/#breadcrumb"
+                                                                                 },
+                                                                  "inLanguage":  "en-US"
+                                                              },
+                                                              {
+                                                                  "@type":  "BreadcrumbList",
+                                                                  "@id":  "https://deepermail.com/category/blogging/#breadcrumb",
+                                                                  "itemListElement":  [
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  1,
+                                                                                              "name":  "Home",
+                                                                                              "item":  "https://deepermail.com/"
+                                                                                          },
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  2,
+                                                                                              "name":  "Blogging"
+                                                                                          }
+                                                                                      ]
+                                                              },
+                                                              {
+                                                                  "@type":  "WebSite",
+                                                                  "@id":  "https://deepermail.com/#website",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "name":  "Deeper Mail",
+                                                                  "description":  "Deeper Mail: Grow Your Business with Effective Email Marketing.",
+                                                                  "publisher":  {
+                                                                                    "@id":  "https://deepermail.com/#organization"
+                                                                                },
+                                                                  "potentialAction":  [
+                                                                                          {
+                                                                                              "@type":  "SearchAction",
+                                                                                              "target":  {
+                                                                                                             "@type":  "EntryPoint",
+                                                                                                             "urlTemplate":  "https://deepermail.com/?s={search_term_string}"
+                                                                                                         },
+                                                                                              "query-input":  {
+                                                                                                                  "@type":  "PropertyValueSpecification",
+                                                                                                                  "valueRequired":  true,
+                                                                                                                  "valueName":  "search_term_string"
+                                                                                                              }
+                                                                                          }
+                                                                                      ],
+                                                                  "inLanguage":  "en-US"
+                                                              },
+                                                              {
+                                                                  "@type":  "Organization",
+                                                                  "@id":  "https://deepermail.com/#organization",
+                                                                  "name":  "Deeper Mail",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "logo":  {
+                                                                               "@type":  "ImageObject",
+                                                                               "inLanguage":  "en-US",
+                                                                               "@id":  "https://deepermail.com/#/schema/logo/image/",
+                                                                               "url":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "contentUrl":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "width":  500,
+                                                                               "height":  500,
+                                                                               "caption":  "Deeper Mail"
+                                                                           },
+                                                                  "image":  {
+                                                                                "@id":  "https://deepermail.com/#/schema/logo/image/"
+                                                                            }
+                                                              }
+                                                          ]
+                                           }
+                            },
+        "_links":  {
+                       "self":  [
+                                    {
+                                        "href":  "https://deepermail.com/wp-json/wp/v2/categories/2",
+                                        "targetHints":  {
+                                                            "allow":  [
+                                                                          "GET"
+                                                                      ]
+                                                        }
+                                    }
+                                ],
+                       "collection":  [
+                                          {
+                                              "href":  "https://deepermail.com/wp-json/wp/v2/categories"
+                                          }
+                                      ],
+                       "about":  [
+                                     {
+                                         "href":  "https://deepermail.com/wp-json/wp/v2/taxonomies/category"
+                                     }
+                                 ],
+                       "wp:post_type":  [
+                                            {
+                                                "href":  "https://deepermail.com/wp-json/wp/v2/posts?categories=2"
+                                            }
+                                        ],
+                       "curies":  [
+                                      {
+                                          "name":  "wp",
+                                          "href":  "https://api.w.org/{rel}",
+                                          "templated":  true
+                                      }
+                                  ]
+                   }
+    },
+    {
+        "id":  45,
+        "count":  2,
+        "description":  "",
+        "link":  "https://deepermail.com/category/digital-marketing/",
+        "name":  "Digital Marketing",
+        "slug":  "digital-marketing",
+        "taxonomy":  "category",
+        "parent":  0,
+        "meta":  [
+
+                 ],
+        "yoast_head":  "\u003c!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ --\u003e\n\u003ctitle\u003eDigital Marketing Archives - Deeper Mail\u003c/title\u003e\n\u003cmeta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" /\u003e\n\u003clink rel=\"canonical\" href=\"https://deepermail.com/category/digital-marketing/\" /\u003e\n\u003cmeta property=\"og:locale\" content=\"en_US\" /\u003e\n\u003cmeta property=\"og:type\" content=\"article\" /\u003e\n\u003cmeta property=\"og:title\" content=\"Digital Marketing Archives - Deeper Mail\" /\u003e\n\u003cmeta property=\"og:url\" content=\"https://deepermail.com/category/digital-marketing/\" /\u003e\n\u003cmeta property=\"og:site_name\" content=\"Deeper Mail\" /\u003e\n\u003cmeta name=\"twitter:card\" content=\"summary_large_image\" /\u003e\n\u003cscript type=\"application/ld+json\" class=\"yoast-schema-graph\"\u003e{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/deepermail.com\\/category\\/digital-marketing\\/\",\"url\":\"https:\\/\\/deepermail.com\\/category\\/digital-marketing\\/\",\"name\":\"Digital Marketing Archives - Deeper Mail\",\"isPartOf\":{\"@id\":\"https:\\/\\/deepermail.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/deepermail.com\\/category\\/digital-marketing\\/#breadcrumb\"},\"inLanguage\":\"en-US\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/deepermail.com\\/category\\/digital-marketing\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/deepermail.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Digital Marketing\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/deepermail.com\\/#website\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"name\":\"Deeper Mail\",\"description\":\"Deeper Mail: Grow Your Business with Effective Email Marketing.\",\"publisher\":{\"@id\":\"https:\\/\\/deepermail.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/deepermail.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/deepermail.com\\/#organization\",\"name\":\"Deeper Mail\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"contentUrl\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"width\":500,\"height\":500,\"caption\":\"Deeper Mail\"},\"image\":{\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\"}}]}\u003c/script\u003e\n\u003c!-- / Yoast SEO plugin. --\u003e",
+        "yoast_head_json":  {
+                                "title":  "Digital Marketing Archives - Deeper Mail",
+                                "robots":  {
+                                               "index":  "index",
+                                               "follow":  "follow",
+                                               "max-snippet":  "max-snippet:-1",
+                                               "max-image-preview":  "max-image-preview:large",
+                                               "max-video-preview":  "max-video-preview:-1"
+                                           },
+                                "canonical":  "https://deepermail.com/category/digital-marketing/",
+                                "og_locale":  "en_US",
+                                "og_type":  "article",
+                                "og_title":  "Digital Marketing Archives - Deeper Mail",
+                                "og_url":  "https://deepermail.com/category/digital-marketing/",
+                                "og_site_name":  "Deeper Mail",
+                                "twitter_card":  "summary_large_image",
+                                "schema":  {
+                                               "@context":  "https://schema.org",
+                                               "@graph":  [
+                                                              {
+                                                                  "@type":  "CollectionPage",
+                                                                  "@id":  "https://deepermail.com/category/digital-marketing/",
+                                                                  "url":  "https://deepermail.com/category/digital-marketing/",
+                                                                  "name":  "Digital Marketing Archives - Deeper Mail",
+                                                                  "isPartOf":  {
+                                                                                   "@id":  "https://deepermail.com/#website"
+                                                                               },
+                                                                  "breadcrumb":  {
+                                                                                     "@id":  "https://deepermail.com/category/digital-marketing/#breadcrumb"
+                                                                                 },
+                                                                  "inLanguage":  "en-US"
+                                                              },
+                                                              {
+                                                                  "@type":  "BreadcrumbList",
+                                                                  "@id":  "https://deepermail.com/category/digital-marketing/#breadcrumb",
+                                                                  "itemListElement":  [
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  1,
+                                                                                              "name":  "Home",
+                                                                                              "item":  "https://deepermail.com/"
+                                                                                          },
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  2,
+                                                                                              "name":  "Digital Marketing"
+                                                                                          }
+                                                                                      ]
+                                                              },
+                                                              {
+                                                                  "@type":  "WebSite",
+                                                                  "@id":  "https://deepermail.com/#website",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "name":  "Deeper Mail",
+                                                                  "description":  "Deeper Mail: Grow Your Business with Effective Email Marketing.",
+                                                                  "publisher":  {
+                                                                                    "@id":  "https://deepermail.com/#organization"
+                                                                                },
+                                                                  "potentialAction":  [
+                                                                                          {
+                                                                                              "@type":  "SearchAction",
+                                                                                              "target":  {
+                                                                                                             "@type":  "EntryPoint",
+                                                                                                             "urlTemplate":  "https://deepermail.com/?s={search_term_string}"
+                                                                                                         },
+                                                                                              "query-input":  {
+                                                                                                                  "@type":  "PropertyValueSpecification",
+                                                                                                                  "valueRequired":  true,
+                                                                                                                  "valueName":  "search_term_string"
+                                                                                                              }
+                                                                                          }
+                                                                                      ],
+                                                                  "inLanguage":  "en-US"
+                                                              },
+                                                              {
+                                                                  "@type":  "Organization",
+                                                                  "@id":  "https://deepermail.com/#organization",
+                                                                  "name":  "Deeper Mail",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "logo":  {
+                                                                               "@type":  "ImageObject",
+                                                                               "inLanguage":  "en-US",
+                                                                               "@id":  "https://deepermail.com/#/schema/logo/image/",
+                                                                               "url":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "contentUrl":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "width":  500,
+                                                                               "height":  500,
+                                                                               "caption":  "Deeper Mail"
+                                                                           },
+                                                                  "image":  {
+                                                                                "@id":  "https://deepermail.com/#/schema/logo/image/"
+                                                                            }
+                                                              }
+                                                          ]
+                                           }
+                            },
+        "_links":  {
+                       "self":  [
+                                    {
+                                        "href":  "https://deepermail.com/wp-json/wp/v2/categories/45",
+                                        "targetHints":  {
+                                                            "allow":  [
+                                                                          "GET"
+                                                                      ]
+                                                        }
+                                    }
+                                ],
+                       "collection":  [
+                                          {
+                                              "href":  "https://deepermail.com/wp-json/wp/v2/categories"
+                                          }
+                                      ],
+                       "about":  [
+                                     {
+                                         "href":  "https://deepermail.com/wp-json/wp/v2/taxonomies/category"
+                                     }
+                                 ],
+                       "wp:post_type":  [
+                                            {
+                                                "href":  "https://deepermail.com/wp-json/wp/v2/posts?categories=45"
+                                            }
+                                        ],
+                       "curies":  [
+                                      {
+                                          "name":  "wp",
+                                          "href":  "https://api.w.org/{rel}",
+                                          "templated":  true
+                                      }
+                                  ]
+                   }
+    },
+    {
+        "id":  27,
+        "count":  11,
+        "description":  "",
+        "link":  "https://deepermail.com/category/email-marketing/",
+        "name":  "Email Marketing",
+        "slug":  "email-marketing",
+        "taxonomy":  "category",
+        "parent":  0,
+        "meta":  [
+
+                 ],
+        "yoast_head":  "\u003c!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ --\u003e\n\u003ctitle\u003eEmail Marketing Archives - Deeper Mail\u003c/title\u003e\n\u003cmeta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" /\u003e\n\u003clink rel=\"canonical\" href=\"https://deepermail.com/category/email-marketing/\" /\u003e\n\u003cmeta property=\"og:locale\" content=\"en_US\" /\u003e\n\u003cmeta property=\"og:type\" content=\"article\" /\u003e\n\u003cmeta property=\"og:title\" content=\"Email Marketing Archives - Deeper Mail\" /\u003e\n\u003cmeta property=\"og:url\" content=\"https://deepermail.com/category/email-marketing/\" /\u003e\n\u003cmeta property=\"og:site_name\" content=\"Deeper Mail\" /\u003e\n\u003cmeta name=\"twitter:card\" content=\"summary_large_image\" /\u003e\n\u003cscript type=\"application/ld+json\" class=\"yoast-schema-graph\"\u003e{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/deepermail.com\\/category\\/email-marketing\\/\",\"url\":\"https:\\/\\/deepermail.com\\/category\\/email-marketing\\/\",\"name\":\"Email Marketing Archives - Deeper Mail\",\"isPartOf\":{\"@id\":\"https:\\/\\/deepermail.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/deepermail.com\\/category\\/email-marketing\\/#breadcrumb\"},\"inLanguage\":\"en-US\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/deepermail.com\\/category\\/email-marketing\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/deepermail.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Email Marketing\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/deepermail.com\\/#website\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"name\":\"Deeper Mail\",\"description\":\"Deeper Mail: Grow Your Business with Effective Email Marketing.\",\"publisher\":{\"@id\":\"https:\\/\\/deepermail.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/deepermail.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/deepermail.com\\/#organization\",\"name\":\"Deeper Mail\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"contentUrl\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"width\":500,\"height\":500,\"caption\":\"Deeper Mail\"},\"image\":{\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\"}}]}\u003c/script\u003e\n\u003c!-- / Yoast SEO plugin. --\u003e",
+        "yoast_head_json":  {
+                                "title":  "Email Marketing Archives - Deeper Mail",
+                                "robots":  {
+                                               "index":  "index",
+                                               "follow":  "follow",
+                                               "max-snippet":  "max-snippet:-1",
+                                               "max-image-preview":  "max-image-preview:large",
+                                               "max-video-preview":  "max-video-preview:-1"
+                                           },
+                                "canonical":  "https://deepermail.com/category/email-marketing/",
+                                "og_locale":  "en_US",
+                                "og_type":  "article",
+                                "og_title":  "Email Marketing Archives - Deeper Mail",
+                                "og_url":  "https://deepermail.com/category/email-marketing/",
+                                "og_site_name":  "Deeper Mail",
+                                "twitter_card":  "summary_large_image",
+                                "schema":  {
+                                               "@context":  "https://schema.org",
+                                               "@graph":  [
+                                                              {
+                                                                  "@type":  "CollectionPage",
+                                                                  "@id":  "https://deepermail.com/category/email-marketing/",
+                                                                  "url":  "https://deepermail.com/category/email-marketing/",
+                                                                  "name":  "Email Marketing Archives - Deeper Mail",
+                                                                  "isPartOf":  {
+                                                                                   "@id":  "https://deepermail.com/#website"
+                                                                               },
+                                                                  "breadcrumb":  {
+                                                                                     "@id":  "https://deepermail.com/category/email-marketing/#breadcrumb"
+                                                                                 },
+                                                                  "inLanguage":  "en-US"
+                                                              },
+                                                              {
+                                                                  "@type":  "BreadcrumbList",
+                                                                  "@id":  "https://deepermail.com/category/email-marketing/#breadcrumb",
+                                                                  "itemListElement":  [
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  1,
+                                                                                              "name":  "Home",
+                                                                                              "item":  "https://deepermail.com/"
+                                                                                          },
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  2,
+                                                                                              "name":  "Email Marketing"
+                                                                                          }
+                                                                                      ]
+                                                              },
+                                                              {
+                                                                  "@type":  "WebSite",
+                                                                  "@id":  "https://deepermail.com/#website",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "name":  "Deeper Mail",
+                                                                  "description":  "Deeper Mail: Grow Your Business with Effective Email Marketing.",
+                                                                  "publisher":  {
+                                                                                    "@id":  "https://deepermail.com/#organization"
+                                                                                },
+                                                                  "potentialAction":  [
+                                                                                          {
+                                                                                              "@type":  "SearchAction",
+                                                                                              "target":  {
+                                                                                                             "@type":  "EntryPoint",
+                                                                                                             "urlTemplate":  "https://deepermail.com/?s={search_term_string}"
+                                                                                                         },
+                                                                                              "query-input":  {
+                                                                                                                  "@type":  "PropertyValueSpecification",
+                                                                                                                  "valueRequired":  true,
+                                                                                                                  "valueName":  "search_term_string"
+                                                                                                              }
+                                                                                          }
+                                                                                      ],
+                                                                  "inLanguage":  "en-US"
+                                                              },
+                                                              {
+                                                                  "@type":  "Organization",
+                                                                  "@id":  "https://deepermail.com/#organization",
+                                                                  "name":  "Deeper Mail",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "logo":  {
+                                                                               "@type":  "ImageObject",
+                                                                               "inLanguage":  "en-US",
+                                                                               "@id":  "https://deepermail.com/#/schema/logo/image/",
+                                                                               "url":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "contentUrl":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "width":  500,
+                                                                               "height":  500,
+                                                                               "caption":  "Deeper Mail"
+                                                                           },
+                                                                  "image":  {
+                                                                                "@id":  "https://deepermail.com/#/schema/logo/image/"
+                                                                            }
+                                                              }
+                                                          ]
+                                           }
+                            },
+        "_links":  {
+                       "self":  [
+                                    {
+                                        "href":  "https://deepermail.com/wp-json/wp/v2/categories/27",
+                                        "targetHints":  {
+                                                            "allow":  [
+                                                                          "GET"
+                                                                      ]
+                                                        }
+                                    }
+                                ],
+                       "collection":  [
+                                          {
+                                              "href":  "https://deepermail.com/wp-json/wp/v2/categories"
+                                          }
+                                      ],
+                       "about":  [
+                                     {
+                                         "href":  "https://deepermail.com/wp-json/wp/v2/taxonomies/category"
+                                     }
+                                 ],
+                       "wp:post_type":  [
+                                            {
+                                                "href":  "https://deepermail.com/wp-json/wp/v2/posts?categories=27"
+                                            }
+                                        ],
+                       "curies":  [
+                                      {
+                                          "name":  "wp",
+                                          "href":  "https://api.w.org/{rel}",
+                                          "templated":  true
+                                      }
+                                  ]
+                   }
+    },
+    {
+        "id":  35,
+        "count":  26,
+        "description":  "",
+        "link":  "https://deepermail.com/category/email-marketing-basics/",
+        "name":  "Email Marketing Basics",
+        "slug":  "email-marketing-basics",
+        "taxonomy":  "category",
+        "parent":  0,
+        "meta":  [
+
+                 ],
+        "yoast_head":  "\u003c!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ --\u003e\n\u003ctitle\u003eEmail Marketing Basics Archives - Deeper Mail\u003c/title\u003e\n\u003cmeta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" /\u003e\n\u003clink rel=\"canonical\" href=\"https://deepermail.com/category/email-marketing-basics/\" /\u003e\n\u003cmeta property=\"og:locale\" content=\"en_US\" /\u003e\n\u003cmeta property=\"og:type\" content=\"article\" /\u003e\n\u003cmeta property=\"og:title\" content=\"Email Marketing Basics Archives - Deeper Mail\" /\u003e\n\u003cmeta property=\"og:url\" content=\"https://deepermail.com/category/email-marketing-basics/\" /\u003e\n\u003cmeta property=\"og:site_name\" content=\"Deeper Mail\" /\u003e\n\u003cmeta name=\"twitter:card\" content=\"summary_large_image\" /\u003e\n\u003cscript type=\"application/ld+json\" class=\"yoast-schema-graph\"\u003e{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/deepermail.com\\/category\\/email-marketing-basics\\/\",\"url\":\"https:\\/\\/deepermail.com\\/category\\/email-marketing-basics\\/\",\"name\":\"Email Marketing Basics Archives - Deeper Mail\",\"isPartOf\":{\"@id\":\"https:\\/\\/deepermail.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/deepermail.com\\/category\\/email-marketing-basics\\/#breadcrumb\"},\"inLanguage\":\"en-US\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/deepermail.com\\/category\\/email-marketing-basics\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/deepermail.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Email Marketing Basics\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/deepermail.com\\/#website\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"name\":\"Deeper Mail\",\"description\":\"Deeper Mail: Grow Your Business with Effective Email Marketing.\",\"publisher\":{\"@id\":\"https:\\/\\/deepermail.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/deepermail.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/deepermail.com\\/#organization\",\"name\":\"Deeper Mail\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"contentUrl\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"width\":500,\"height\":500,\"caption\":\"Deeper Mail\"},\"image\":{\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\"}}]}\u003c/script\u003e\n\u003c!-- / Yoast SEO plugin. --\u003e",
+        "yoast_head_json":  {
+                                "title":  "Email Marketing Basics Archives - Deeper Mail",
+                                "robots":  {
+                                               "index":  "index",
+                                               "follow":  "follow",
+                                               "max-snippet":  "max-snippet:-1",
+                                               "max-image-preview":  "max-image-preview:large",
+                                               "max-video-preview":  "max-video-preview:-1"
+                                           },
+                                "canonical":  "https://deepermail.com/category/email-marketing-basics/",
+                                "og_locale":  "en_US",
+                                "og_type":  "article",
+                                "og_title":  "Email Marketing Basics Archives - Deeper Mail",
+                                "og_url":  "https://deepermail.com/category/email-marketing-basics/",
+                                "og_site_name":  "Deeper Mail",
+                                "twitter_card":  "summary_large_image",
+                                "schema":  {
+                                               "@context":  "https://schema.org",
+                                               "@graph":  [
+                                                              {
+                                                                  "@type":  "CollectionPage",
+                                                                  "@id":  "https://deepermail.com/category/email-marketing-basics/",
+                                                                  "url":  "https://deepermail.com/category/email-marketing-basics/",
+                                                                  "name":  "Email Marketing Basics Archives - Deeper Mail",
+                                                                  "isPartOf":  {
+                                                                                   "@id":  "https://deepermail.com/#website"
+                                                                               },
+                                                                  "breadcrumb":  {
+                                                                                     "@id":  "https://deepermail.com/category/email-marketing-basics/#breadcrumb"
+                                                                                 },
+                                                                  "inLanguage":  "en-US"
+                                                              },
+                                                              {
+                                                                  "@type":  "BreadcrumbList",
+                                                                  "@id":  "https://deepermail.com/category/email-marketing-basics/#breadcrumb",
+                                                                  "itemListElement":  [
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  1,
+                                                                                              "name":  "Home",
+                                                                                              "item":  "https://deepermail.com/"
+                                                                                          },
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  2,
+                                                                                              "name":  "Email Marketing Basics"
+                                                                                          }
+                                                                                      ]
+                                                              },
+                                                              {
+                                                                  "@type":  "WebSite",
+                                                                  "@id":  "https://deepermail.com/#website",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "name":  "Deeper Mail",
+                                                                  "description":  "Deeper Mail: Grow Your Business with Effective Email Marketing.",
+                                                                  "publisher":  {
+                                                                                    "@id":  "https://deepermail.com/#organization"
+                                                                                },
+                                                                  "potentialAction":  [
+                                                                                          {
+                                                                                              "@type":  "SearchAction",
+                                                                                              "target":  {
+                                                                                                             "@type":  "EntryPoint",
+                                                                                                             "urlTemplate":  "https://deepermail.com/?s={search_term_string}"
+                                                                                                         },
+                                                                                              "query-input":  {
+                                                                                                                  "@type":  "PropertyValueSpecification",
+                                                                                                                  "valueRequired":  true,
+                                                                                                                  "valueName":  "search_term_string"
+                                                                                                              }
+                                                                                          }
+                                                                                      ],
+                                                                  "inLanguage":  "en-US"
+                                                              },
+                                                              {
+                                                                  "@type":  "Organization",
+                                                                  "@id":  "https://deepermail.com/#organization",
+                                                                  "name":  "Deeper Mail",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "logo":  {
+                                                                               "@type":  "ImageObject",
+                                                                               "inLanguage":  "en-US",
+                                                                               "@id":  "https://deepermail.com/#/schema/logo/image/",
+                                                                               "url":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "contentUrl":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "width":  500,
+                                                                               "height":  500,
+                                                                               "caption":  "Deeper Mail"
+                                                                           },
+                                                                  "image":  {
+                                                                                "@id":  "https://deepermail.com/#/schema/logo/image/"
+                                                                            }
+                                                              }
+                                                          ]
+                                           }
+                            },
+        "_links":  {
+                       "self":  [
+                                    {
+                                        "href":  "https://deepermail.com/wp-json/wp/v2/categories/35",
+                                        "targetHints":  {
+                                                            "allow":  [
+                                                                          "GET"
+                                                                      ]
+                                                        }
+                                    }
+                                ],
+                       "collection":  [
+                                          {
+                                              "href":  "https://deepermail.com/wp-json/wp/v2/categories"
+                                          }
+                                      ],
+                       "about":  [
+                                     {
+                                         "href":  "https://deepermail.com/wp-json/wp/v2/taxonomies/category"
+                                     }
+                                 ],
+                       "wp:post_type":  [
+                                            {
+                                                "href":  "https://deepermail.com/wp-json/wp/v2/posts?categories=35"
+                                            }
+                                        ],
+                       "curies":  [
+                                      {
+                                          "name":  "wp",
+                                          "href":  "https://api.w.org/{rel}",
+                                          "templated":  true
+                                      }
+                                  ]
+                   }
+    },
+    {
+        "id":  42,
+        "count":  6,
+        "description":  "",
+        "link":  "https://deepermail.com/category/learning-and-resources/",
+        "name":  "Learning and Resources",
+        "slug":  "learning-and-resources",
+        "taxonomy":  "category",
+        "parent":  0,
+        "meta":  [
+
+                 ],
+        "yoast_head":  "\u003c!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ --\u003e\n\u003ctitle\u003eLearning and Resources Archives - Deeper Mail\u003c/title\u003e\n\u003cmeta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" /\u003e\n\u003clink rel=\"canonical\" href=\"https://deepermail.com/category/learning-and-resources/\" /\u003e\n\u003cmeta property=\"og:locale\" content=\"en_US\" /\u003e\n\u003cmeta property=\"og:type\" content=\"article\" /\u003e\n\u003cmeta property=\"og:title\" content=\"Learning and Resources Archives - Deeper Mail\" /\u003e\n\u003cmeta property=\"og:url\" content=\"https://deepermail.com/category/learning-and-resources/\" /\u003e\n\u003cmeta property=\"og:site_name\" content=\"Deeper Mail\" /\u003e\n\u003cmeta name=\"twitter:card\" content=\"summary_large_image\" /\u003e\n\u003cscript type=\"application/ld+json\" class=\"yoast-schema-graph\"\u003e{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/deepermail.com\\/category\\/learning-and-resources\\/\",\"url\":\"https:\\/\\/deepermail.com\\/category\\/learning-and-resources\\/\",\"name\":\"Learning and Resources Archives - Deeper Mail\",\"isPartOf\":{\"@id\":\"https:\\/\\/deepermail.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/deepermail.com\\/category\\/learning-and-resources\\/#breadcrumb\"},\"inLanguage\":\"en-US\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/deepermail.com\\/category\\/learning-and-resources\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/deepermail.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Learning and Resources\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/deepermail.com\\/#website\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"name\":\"Deeper Mail\",\"description\":\"Deeper Mail: Grow Your Business with Effective Email Marketing.\",\"publisher\":{\"@id\":\"https:\\/\\/deepermail.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/deepermail.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/deepermail.com\\/#organization\",\"name\":\"Deeper Mail\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"contentUrl\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"width\":500,\"height\":500,\"caption\":\"Deeper Mail\"},\"image\":{\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\"}}]}\u003c/script\u003e\n\u003c!-- / Yoast SEO plugin. --\u003e",
+        "yoast_head_json":  {
+                                "title":  "Learning and Resources Archives - Deeper Mail",
+                                "robots":  {
+                                               "index":  "index",
+                                               "follow":  "follow",
+                                               "max-snippet":  "max-snippet:-1",
+                                               "max-image-preview":  "max-image-preview:large",
+                                               "max-video-preview":  "max-video-preview:-1"
+                                           },
+                                "canonical":  "https://deepermail.com/category/learning-and-resources/",
+                                "og_locale":  "en_US",
+                                "og_type":  "article",
+                                "og_title":  "Learning and Resources Archives - Deeper Mail",
+                                "og_url":  "https://deepermail.com/category/learning-and-resources/",
+                                "og_site_name":  "Deeper Mail",
+                                "twitter_card":  "summary_large_image",
+                                "schema":  {
+                                               "@context":  "https://schema.org",
+                                               "@graph":  [
+                                                              {
+                                                                  "@type":  "CollectionPage",
+                                                                  "@id":  "https://deepermail.com/category/learning-and-resources/",
+                                                                  "url":  "https://deepermail.com/category/learning-and-resources/",
+                                                                  "name":  "Learning and Resources Archives - Deeper Mail",
+                                                                  "isPartOf":  {
+                                                                                   "@id":  "https://deepermail.com/#website"
+                                                                               },
+                                                                  "breadcrumb":  {
+                                                                                     "@id":  "https://deepermail.com/category/learning-and-resources/#breadcrumb"
+                                                                                 },
+                                                                  "inLanguage":  "en-US"
+                                                              },
+                                                              {
+                                                                  "@type":  "BreadcrumbList",
+                                                                  "@id":  "https://deepermail.com/category/learning-and-resources/#breadcrumb",
+                                                                  "itemListElement":  [
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  1,
+                                                                                              "name":  "Home",
+                                                                                              "item":  "https://deepermail.com/"
+                                                                                          },
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  2,
+                                                                                              "name":  "Learning and Resources"
+                                                                                          }
+                                                                                      ]
+                                                              },
+                                                              {
+                                                                  "@type":  "WebSite",
+                                                                  "@id":  "https://deepermail.com/#website",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "name":  "Deeper Mail",
+                                                                  "description":  "Deeper Mail: Grow Your Business with Effective Email Marketing.",
+                                                                  "publisher":  {
+                                                                                    "@id":  "https://deepermail.com/#organization"
+                                                                                },
+                                                                  "potentialAction":  [
+                                                                                          {
+                                                                                              "@type":  "SearchAction",
+                                                                                              "target":  {
+                                                                                                             "@type":  "EntryPoint",
+                                                                                                             "urlTemplate":  "https://deepermail.com/?s={search_term_string}"
+                                                                                                         },
+                                                                                              "query-input":  {
+                                                                                                                  "@type":  "PropertyValueSpecification",
+                                                                                                                  "valueRequired":  true,
+                                                                                                                  "valueName":  "search_term_string"
+                                                                                                              }
+                                                                                          }
+                                                                                      ],
+                                                                  "inLanguage":  "en-US"
+                                                              },
+                                                              {
+                                                                  "@type":  "Organization",
+                                                                  "@id":  "https://deepermail.com/#organization",
+                                                                  "name":  "Deeper Mail",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "logo":  {
+                                                                               "@type":  "ImageObject",
+                                                                               "inLanguage":  "en-US",
+                                                                               "@id":  "https://deepermail.com/#/schema/logo/image/",
+                                                                               "url":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "contentUrl":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "width":  500,
+                                                                               "height":  500,
+                                                                               "caption":  "Deeper Mail"
+                                                                           },
+                                                                  "image":  {
+                                                                                "@id":  "https://deepermail.com/#/schema/logo/image/"
+                                                                            }
+                                                              }
+                                                          ]
+                                           }
+                            },
+        "_links":  {
+                       "self":  [
+                                    {
+                                        "href":  "https://deepermail.com/wp-json/wp/v2/categories/42",
+                                        "targetHints":  {
+                                                            "allow":  [
+                                                                          "GET"
+                                                                      ]
+                                                        }
+                                    }
+                                ],
+                       "collection":  [
+                                          {
+                                              "href":  "https://deepermail.com/wp-json/wp/v2/categories"
+                                          }
+                                      ],
+                       "about":  [
+                                     {
+                                         "href":  "https://deepermail.com/wp-json/wp/v2/taxonomies/category"
+                                     }
+                                 ],
+                       "wp:post_type":  [
+                                            {
+                                                "href":  "https://deepermail.com/wp-json/wp/v2/posts?categories=42"
+                                            }
+                                        ],
+                       "curies":  [
+                                      {
+                                          "name":  "wp",
+                                          "href":  "https://api.w.org/{rel}",
+                                          "templated":  true
+                                      }
+                                  ]
+                   }
+    },
+    {
+        "id":  41,
+        "count":  28,
+        "description":  "",
+        "link":  "https://deepermail.com/category/strategies-and-solutions/",
+        "name":  "Strategies and Solutions",
+        "slug":  "strategies-and-solutions",
+        "taxonomy":  "category",
+        "parent":  0,
+        "meta":  [
+
+                 ],
+        "yoast_head":  "\u003c!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ --\u003e\n\u003ctitle\u003eStrategies and Solutions Archives - Deeper Mail\u003c/title\u003e\n\u003cmeta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" /\u003e\n\u003clink rel=\"canonical\" href=\"https://deepermail.com/category/strategies-and-solutions/\" /\u003e\n\u003cmeta property=\"og:locale\" content=\"en_US\" /\u003e\n\u003cmeta property=\"og:type\" content=\"article\" /\u003e\n\u003cmeta property=\"og:title\" content=\"Strategies and Solutions Archives - Deeper Mail\" /\u003e\n\u003cmeta property=\"og:url\" content=\"https://deepermail.com/category/strategies-and-solutions/\" /\u003e\n\u003cmeta property=\"og:site_name\" content=\"Deeper Mail\" /\u003e\n\u003cmeta name=\"twitter:card\" content=\"summary_large_image\" /\u003e\n\u003cscript type=\"application/ld+json\" class=\"yoast-schema-graph\"\u003e{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/deepermail.com\\/category\\/strategies-and-solutions\\/\",\"url\":\"https:\\/\\/deepermail.com\\/category\\/strategies-and-solutions\\/\",\"name\":\"Strategies and Solutions Archives - Deeper Mail\",\"isPartOf\":{\"@id\":\"https:\\/\\/deepermail.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/deepermail.com\\/category\\/strategies-and-solutions\\/#breadcrumb\"},\"inLanguage\":\"en-US\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/deepermail.com\\/category\\/strategies-and-solutions\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/deepermail.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Strategies and Solutions\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/deepermail.com\\/#website\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"name\":\"Deeper Mail\",\"description\":\"Deeper Mail: Grow Your Business with Effective Email Marketing.\",\"publisher\":{\"@id\":\"https:\\/\\/deepermail.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/deepermail.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/deepermail.com\\/#organization\",\"name\":\"Deeper Mail\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"contentUrl\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"width\":500,\"height\":500,\"caption\":\"Deeper Mail\"},\"image\":{\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\"}}]}\u003c/script\u003e\n\u003c!-- / Yoast SEO plugin. --\u003e",
+        "yoast_head_json":  {
+                                "title":  "Strategies and Solutions Archives - Deeper Mail",
+                                "robots":  {
+                                               "index":  "index",
+                                               "follow":  "follow",
+                                               "max-snippet":  "max-snippet:-1",
+                                               "max-image-preview":  "max-image-preview:large",
+                                               "max-video-preview":  "max-video-preview:-1"
+                                           },
+                                "canonical":  "https://deepermail.com/category/strategies-and-solutions/",
+                                "og_locale":  "en_US",
+                                "og_type":  "article",
+                                "og_title":  "Strategies and Solutions Archives - Deeper Mail",
+                                "og_url":  "https://deepermail.com/category/strategies-and-solutions/",
+                                "og_site_name":  "Deeper Mail",
+                                "twitter_card":  "summary_large_image",
+                                "schema":  {
+                                               "@context":  "https://schema.org",
+                                               "@graph":  [
+                                                              {
+                                                                  "@type":  "CollectionPage",
+                                                                  "@id":  "https://deepermail.com/category/strategies-and-solutions/",
+                                                                  "url":  "https://deepermail.com/category/strategies-and-solutions/",
+                                                                  "name":  "Strategies and Solutions Archives - Deeper Mail",
+                                                                  "isPartOf":  {
+                                                                                   "@id":  "https://deepermail.com/#website"
+                                                                               },
+                                                                  "breadcrumb":  {
+                                                                                     "@id":  "https://deepermail.com/category/strategies-and-solutions/#breadcrumb"
+                                                                                 },
+                                                                  "inLanguage":  "en-US"
+                                                              },
+                                                              {
+                                                                  "@type":  "BreadcrumbList",
+                                                                  "@id":  "https://deepermail.com/category/strategies-and-solutions/#breadcrumb",
+                                                                  "itemListElement":  [
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  1,
+                                                                                              "name":  "Home",
+                                                                                              "item":  "https://deepermail.com/"
+                                                                                          },
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  2,
+                                                                                              "name":  "Strategies and Solutions"
+                                                                                          }
+                                                                                      ]
+                                                              },
+                                                              {
+                                                                  "@type":  "WebSite",
+                                                                  "@id":  "https://deepermail.com/#website",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "name":  "Deeper Mail",
+                                                                  "description":  "Deeper Mail: Grow Your Business with Effective Email Marketing.",
+                                                                  "publisher":  {
+                                                                                    "@id":  "https://deepermail.com/#organization"
+                                                                                },
+                                                                  "potentialAction":  [
+                                                                                          {
+                                                                                              "@type":  "SearchAction",
+                                                                                              "target":  {
+                                                                                                             "@type":  "EntryPoint",
+                                                                                                             "urlTemplate":  "https://deepermail.com/?s={search_term_string}"
+                                                                                                         },
+                                                                                              "query-input":  {
+                                                                                                                  "@type":  "PropertyValueSpecification",
+                                                                                                                  "valueRequired":  true,
+                                                                                                                  "valueName":  "search_term_string"
+                                                                                                              }
+                                                                                          }
+                                                                                      ],
+                                                                  "inLanguage":  "en-US"
+                                                              },
+                                                              {
+                                                                  "@type":  "Organization",
+                                                                  "@id":  "https://deepermail.com/#organization",
+                                                                  "name":  "Deeper Mail",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "logo":  {
+                                                                               "@type":  "ImageObject",
+                                                                               "inLanguage":  "en-US",
+                                                                               "@id":  "https://deepermail.com/#/schema/logo/image/",
+                                                                               "url":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "contentUrl":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "width":  500,
+                                                                               "height":  500,
+                                                                               "caption":  "Deeper Mail"
+                                                                           },
+                                                                  "image":  {
+                                                                                "@id":  "https://deepermail.com/#/schema/logo/image/"
+                                                                            }
+                                                              }
+                                                          ]
+                                           }
+                            },
+        "_links":  {
+                       "self":  [
+                                    {
+                                        "href":  "https://deepermail.com/wp-json/wp/v2/categories/41",
+                                        "targetHints":  {
+                                                            "allow":  [
+                                                                          "GET"
+                                                                      ]
+                                                        }
+                                    }
+                                ],
+                       "collection":  [
+                                          {
+                                              "href":  "https://deepermail.com/wp-json/wp/v2/categories"
+                                          }
+                                      ],
+                       "about":  [
+                                     {
+                                         "href":  "https://deepermail.com/wp-json/wp/v2/taxonomies/category"
+                                     }
+                                 ],
+                       "wp:post_type":  [
+                                            {
+                                                "href":  "https://deepermail.com/wp-json/wp/v2/posts?categories=41"
+                                            }
+                                        ],
+                       "curies":  [
+                                      {
+                                          "name":  "wp",
+                                          "href":  "https://api.w.org/{rel}",
+                                          "templated":  true
+                                      }
+                                  ]
+                   }
+    },
+    {
+        "id":  40,
+        "count":  35,
+        "description":  "",
+        "link":  "https://deepermail.com/category/tools-and-platforms/",
+        "name":  "Tools and Platforms",
+        "slug":  "tools-and-platforms",
+        "taxonomy":  "category",
+        "parent":  0,
+        "meta":  [
+
+                 ],
+        "yoast_head":  "\u003c!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ --\u003e\n\u003ctitle\u003eTools and Platforms Archives - Deeper Mail\u003c/title\u003e\n\u003cmeta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" /\u003e\n\u003clink rel=\"canonical\" href=\"https://deepermail.com/category/tools-and-platforms/\" /\u003e\n\u003cmeta property=\"og:locale\" content=\"en_US\" /\u003e\n\u003cmeta property=\"og:type\" content=\"article\" /\u003e\n\u003cmeta property=\"og:title\" content=\"Tools and Platforms Archives - Deeper Mail\" /\u003e\n\u003cmeta property=\"og:url\" content=\"https://deepermail.com/category/tools-and-platforms/\" /\u003e\n\u003cmeta property=\"og:site_name\" content=\"Deeper Mail\" /\u003e\n\u003cmeta name=\"twitter:card\" content=\"summary_large_image\" /\u003e\n\u003cscript type=\"application/ld+json\" class=\"yoast-schema-graph\"\u003e{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/deepermail.com\\/category\\/tools-and-platforms\\/\",\"url\":\"https:\\/\\/deepermail.com\\/category\\/tools-and-platforms\\/\",\"name\":\"Tools and Platforms Archives - Deeper Mail\",\"isPartOf\":{\"@id\":\"https:\\/\\/deepermail.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/deepermail.com\\/category\\/tools-and-platforms\\/#breadcrumb\"},\"inLanguage\":\"en-US\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/deepermail.com\\/category\\/tools-and-platforms\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/deepermail.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Tools and Platforms\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/deepermail.com\\/#website\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"name\":\"Deeper Mail\",\"description\":\"Deeper Mail: Grow Your Business with Effective Email Marketing.\",\"publisher\":{\"@id\":\"https:\\/\\/deepermail.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/deepermail.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/deepermail.com\\/#organization\",\"name\":\"Deeper Mail\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"contentUrl\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"width\":500,\"height\":500,\"caption\":\"Deeper Mail\"},\"image\":{\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\"}}]}\u003c/script\u003e\n\u003c!-- / Yoast SEO plugin. --\u003e",
+        "yoast_head_json":  {
+                                "title":  "Tools and Platforms Archives - Deeper Mail",
+                                "robots":  {
+                                               "index":  "index",
+                                               "follow":  "follow",
+                                               "max-snippet":  "max-snippet:-1",
+                                               "max-image-preview":  "max-image-preview:large",
+                                               "max-video-preview":  "max-video-preview:-1"
+                                           },
+                                "canonical":  "https://deepermail.com/category/tools-and-platforms/",
+                                "og_locale":  "en_US",
+                                "og_type":  "article",
+                                "og_title":  "Tools and Platforms Archives - Deeper Mail",
+                                "og_url":  "https://deepermail.com/category/tools-and-platforms/",
+                                "og_site_name":  "Deeper Mail",
+                                "twitter_card":  "summary_large_image",
+                                "schema":  {
+                                               "@context":  "https://schema.org",
+                                               "@graph":  [
+                                                              {
+                                                                  "@type":  "CollectionPage",
+                                                                  "@id":  "https://deepermail.com/category/tools-and-platforms/",
+                                                                  "url":  "https://deepermail.com/category/tools-and-platforms/",
+                                                                  "name":  "Tools and Platforms Archives - Deeper Mail",
+                                                                  "isPartOf":  {
+                                                                                   "@id":  "https://deepermail.com/#website"
+                                                                               },
+                                                                  "breadcrumb":  {
+                                                                                     "@id":  "https://deepermail.com/category/tools-and-platforms/#breadcrumb"
+                                                                                 },
+                                                                  "inLanguage":  "en-US"
+                                                              },
+                                                              {
+                                                                  "@type":  "BreadcrumbList",
+                                                                  "@id":  "https://deepermail.com/category/tools-and-platforms/#breadcrumb",
+                                                                  "itemListElement":  [
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  1,
+                                                                                              "name":  "Home",
+                                                                                              "item":  "https://deepermail.com/"
+                                                                                          },
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  2,
+                                                                                              "name":  "Tools and Platforms"
+                                                                                          }
+                                                                                      ]
+                                                              },
+                                                              {
+                                                                  "@type":  "WebSite",
+                                                                  "@id":  "https://deepermail.com/#website",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "name":  "Deeper Mail",
+                                                                  "description":  "Deeper Mail: Grow Your Business with Effective Email Marketing.",
+                                                                  "publisher":  {
+                                                                                    "@id":  "https://deepermail.com/#organization"
+                                                                                },
+                                                                  "potentialAction":  [
+                                                                                          {
+                                                                                              "@type":  "SearchAction",
+                                                                                              "target":  {
+                                                                                                             "@type":  "EntryPoint",
+                                                                                                             "urlTemplate":  "https://deepermail.com/?s={search_term_string}"
+                                                                                                         },
+                                                                                              "query-input":  {
+                                                                                                                  "@type":  "PropertyValueSpecification",
+                                                                                                                  "valueRequired":  true,
+                                                                                                                  "valueName":  "search_term_string"
+                                                                                                              }
+                                                                                          }
+                                                                                      ],
+                                                                  "inLanguage":  "en-US"
+                                                              },
+                                                              {
+                                                                  "@type":  "Organization",
+                                                                  "@id":  "https://deepermail.com/#organization",
+                                                                  "name":  "Deeper Mail",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "logo":  {
+                                                                               "@type":  "ImageObject",
+                                                                               "inLanguage":  "en-US",
+                                                                               "@id":  "https://deepermail.com/#/schema/logo/image/",
+                                                                               "url":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "contentUrl":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "width":  500,
+                                                                               "height":  500,
+                                                                               "caption":  "Deeper Mail"
+                                                                           },
+                                                                  "image":  {
+                                                                                "@id":  "https://deepermail.com/#/schema/logo/image/"
+                                                                            }
+                                                              }
+                                                          ]
+                                           }
+                            },
+        "_links":  {
+                       "self":  [
+                                    {
+                                        "href":  "https://deepermail.com/wp-json/wp/v2/categories/40",
+                                        "targetHints":  {
+                                                            "allow":  [
+                                                                          "GET"
+                                                                      ]
+                                                        }
+                                    }
+                                ],
+                       "collection":  [
+                                          {
+                                              "href":  "https://deepermail.com/wp-json/wp/v2/categories"
+                                          }
+                                      ],
+                       "about":  [
+                                     {
+                                         "href":  "https://deepermail.com/wp-json/wp/v2/taxonomies/category"
+                                     }
+                                 ],
+                       "wp:post_type":  [
+                                            {
+                                                "href":  "https://deepermail.com/wp-json/wp/v2/posts?categories=40"
+                                            }
+                                        ],
+                       "curies":  [
+                                      {
+                                          "name":  "wp",
+                                          "href":  "https://api.w.org/{rel}",
+                                          "templated":  true
+                                      }
+                                  ]
+                   }
+    },
+    {
+        "id":  1,
+        "count":  2,
+        "description":  "",
+        "link":  "https://deepermail.com/category/uncategorized/",
+        "name":  "Uncategorized",
+        "slug":  "uncategorized",
+        "taxonomy":  "category",
+        "parent":  0,
+        "meta":  [
+
+                 ],
+        "yoast_head":  "\u003c!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ --\u003e\n\u003ctitle\u003eUncategorized Archives - Deeper Mail\u003c/title\u003e\n\u003cmeta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" /\u003e\n\u003clink rel=\"canonical\" href=\"https://deepermail.com/category/uncategorized/\" /\u003e\n\u003cmeta property=\"og:locale\" content=\"en_US\" /\u003e\n\u003cmeta property=\"og:type\" content=\"article\" /\u003e\n\u003cmeta property=\"og:title\" content=\"Uncategorized Archives - Deeper Mail\" /\u003e\n\u003cmeta property=\"og:url\" content=\"https://deepermail.com/category/uncategorized/\" /\u003e\n\u003cmeta property=\"og:site_name\" content=\"Deeper Mail\" /\u003e\n\u003cmeta name=\"twitter:card\" content=\"summary_large_image\" /\u003e\n\u003cscript type=\"application/ld+json\" class=\"yoast-schema-graph\"\u003e{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"CollectionPage\",\"@id\":\"https:\\/\\/deepermail.com\\/category\\/uncategorized\\/\",\"url\":\"https:\\/\\/deepermail.com\\/category\\/uncategorized\\/\",\"name\":\"Uncategorized Archives - Deeper Mail\",\"isPartOf\":{\"@id\":\"https:\\/\\/deepermail.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/deepermail.com\\/category\\/uncategorized\\/#breadcrumb\"},\"inLanguage\":\"en-US\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/deepermail.com\\/category\\/uncategorized\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/deepermail.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Uncategorized\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/deepermail.com\\/#website\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"name\":\"Deeper Mail\",\"description\":\"Deeper Mail: Grow Your Business with Effective Email Marketing.\",\"publisher\":{\"@id\":\"https:\\/\\/deepermail.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/deepermail.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/deepermail.com\\/#organization\",\"name\":\"Deeper Mail\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"contentUrl\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"width\":500,\"height\":500,\"caption\":\"Deeper Mail\"},\"image\":{\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\"}}]}\u003c/script\u003e\n\u003c!-- / Yoast SEO plugin. --\u003e",
+        "yoast_head_json":  {
+                                "title":  "Uncategorized Archives - Deeper Mail",
+                                "robots":  {
+                                               "index":  "index",
+                                               "follow":  "follow",
+                                               "max-snippet":  "max-snippet:-1",
+                                               "max-image-preview":  "max-image-preview:large",
+                                               "max-video-preview":  "max-video-preview:-1"
+                                           },
+                                "canonical":  "https://deepermail.com/category/uncategorized/",
+                                "og_locale":  "en_US",
+                                "og_type":  "article",
+                                "og_title":  "Uncategorized Archives - Deeper Mail",
+                                "og_url":  "https://deepermail.com/category/uncategorized/",
+                                "og_site_name":  "Deeper Mail",
+                                "twitter_card":  "summary_large_image",
+                                "schema":  {
+                                               "@context":  "https://schema.org",
+                                               "@graph":  [
+                                                              {
+                                                                  "@type":  "CollectionPage",
+                                                                  "@id":  "https://deepermail.com/category/uncategorized/",
+                                                                  "url":  "https://deepermail.com/category/uncategorized/",
+                                                                  "name":  "Uncategorized Archives - Deeper Mail",
+                                                                  "isPartOf":  {
+                                                                                   "@id":  "https://deepermail.com/#website"
+                                                                               },
+                                                                  "breadcrumb":  {
+                                                                                     "@id":  "https://deepermail.com/category/uncategorized/#breadcrumb"
+                                                                                 },
+                                                                  "inLanguage":  "en-US"
+                                                              },
+                                                              {
+                                                                  "@type":  "BreadcrumbList",
+                                                                  "@id":  "https://deepermail.com/category/uncategorized/#breadcrumb",
+                                                                  "itemListElement":  [
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  1,
+                                                                                              "name":  "Home",
+                                                                                              "item":  "https://deepermail.com/"
+                                                                                          },
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  2,
+                                                                                              "name":  "Uncategorized"
+                                                                                          }
+                                                                                      ]
+                                                              },
+                                                              {
+                                                                  "@type":  "WebSite",
+                                                                  "@id":  "https://deepermail.com/#website",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "name":  "Deeper Mail",
+                                                                  "description":  "Deeper Mail: Grow Your Business with Effective Email Marketing.",
+                                                                  "publisher":  {
+                                                                                    "@id":  "https://deepermail.com/#organization"
+                                                                                },
+                                                                  "potentialAction":  [
+                                                                                          {
+                                                                                              "@type":  "SearchAction",
+                                                                                              "target":  {
+                                                                                                             "@type":  "EntryPoint",
+                                                                                                             "urlTemplate":  "https://deepermail.com/?s={search_term_string}"
+                                                                                                         },
+                                                                                              "query-input":  {
+                                                                                                                  "@type":  "PropertyValueSpecification",
+                                                                                                                  "valueRequired":  true,
+                                                                                                                  "valueName":  "search_term_string"
+                                                                                                              }
+                                                                                          }
+                                                                                      ],
+                                                                  "inLanguage":  "en-US"
+                                                              },
+                                                              {
+                                                                  "@type":  "Organization",
+                                                                  "@id":  "https://deepermail.com/#organization",
+                                                                  "name":  "Deeper Mail",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "logo":  {
+                                                                               "@type":  "ImageObject",
+                                                                               "inLanguage":  "en-US",
+                                                                               "@id":  "https://deepermail.com/#/schema/logo/image/",
+                                                                               "url":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "contentUrl":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "width":  500,
+                                                                               "height":  500,
+                                                                               "caption":  "Deeper Mail"
+                                                                           },
+                                                                  "image":  {
+                                                                                "@id":  "https://deepermail.com/#/schema/logo/image/"
+                                                                            }
+                                                              }
+                                                          ]
+                                           }
+                            },
+        "_links":  {
+                       "self":  [
+                                    {
+                                        "href":  "https://deepermail.com/wp-json/wp/v2/categories/1",
+                                        "targetHints":  {
+                                                            "allow":  [
+                                                                          "GET"
+                                                                      ]
+                                                        }
+                                    }
+                                ],
+                       "collection":  [
+                                          {
+                                              "href":  "https://deepermail.com/wp-json/wp/v2/categories"
+                                          }
+                                      ],
+                       "about":  [
+                                     {
+                                         "href":  "https://deepermail.com/wp-json/wp/v2/taxonomies/category"
+                                     }
+                                 ],
+                       "wp:post_type":  [
+                                            {
+                                                "href":  "https://deepermail.com/wp-json/wp/v2/posts?categories=1"
+                                            }
+                                        ],
+                       "curies":  [
+                                      {
+                                          "name":  "wp",
+                                          "href":  "https://api.w.org/{rel}",
+                                          "templated":  true
+                                      }
+                                  ]
+                   }
+    }
+]

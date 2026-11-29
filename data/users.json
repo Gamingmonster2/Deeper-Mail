@@ -1,0 +1,321 @@
+﻿[
+    {
+        "id":  2,
+        "name":  "Alex",
+        "url":  "",
+        "description":  "",
+        "link":  "https://deepermail.com/author/alex/",
+        "slug":  "alex",
+        "avatar_urls":  {
+                            "24":  "https://deepermail.com/wp-content/litespeed/avatar/49e86bdf7bc3503b024b0cb6ba1078c5.jpg?ver=1795820626",
+                            "48":  "https://deepermail.com/wp-content/litespeed/avatar/9bdc02d6c1b478d14e79852540f8a449.jpg?ver=1795820627",
+                            "96":  "https://deepermail.com/wp-content/litespeed/avatar/d30e334a2efb0cd041a8fb57f4f1d0de.jpg?ver=1795782291"
+                        },
+        "meta":  [
+
+                 ],
+        "yoast_head":  "\u003c!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ --\u003e\n\u003ctitle\u003eAlex, Author at Deeper Mail\u003c/title\u003e\n\u003cmeta name=\"robots\" content=\"noindex, follow\" /\u003e\n\u003cmeta property=\"og:locale\" content=\"en_US\" /\u003e\n\u003cmeta property=\"og:type\" content=\"profile\" /\u003e\n\u003cmeta property=\"og:title\" content=\"Alex, Author at Deeper Mail\" /\u003e\n\u003cmeta property=\"og:url\" content=\"https://deepermail.com/author/alex/\" /\u003e\n\u003cmeta property=\"og:site_name\" content=\"Deeper Mail\" /\u003e\n\u003cmeta property=\"og:image\" content=\"https://deepermail.com/wp-content/litespeed/avatar/8205eafb7cc9d01bc469bf6bab661e8f.jpg?ver=1795260303\" /\u003e\n\u003cmeta name=\"twitter:card\" content=\"summary_large_image\" /\u003e\n\u003cscript type=\"application/ld+json\" class=\"yoast-schema-graph\"\u003e{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"ProfilePage\",\"@id\":\"https:\\/\\/deepermail.com\\/author\\/alex\\/\",\"url\":\"https:\\/\\/deepermail.com\\/author\\/alex\\/\",\"name\":\"Alex, Author at Deeper Mail\",\"isPartOf\":{\"@id\":\"https:\\/\\/deepermail.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/deepermail.com\\/author\\/alex\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/deepermail.com\\/author\\/alex\\/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/deepermail.com\\/author\\/alex\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/deepermail.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Archives for Alex\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/deepermail.com\\/#website\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"name\":\"Deeper Mail\",\"description\":\"Deeper Mail: Grow Your Business with Effective Email Marketing.\",\"publisher\":{\"@id\":\"https:\\/\\/deepermail.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/deepermail.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/deepermail.com\\/#organization\",\"name\":\"Deeper Mail\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"contentUrl\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"width\":500,\"height\":500,\"caption\":\"Deeper Mail\"},\"image\":{\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/person\\/6bf21e02fe9669056531792853f23813\",\"name\":\"Alex\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/deepermail.com\\/wp-content\\/litespeed\\/avatar\\/d30e334a2efb0cd041a8fb57f4f1d0de.jpg?ver=1795782291\",\"url\":\"https:\\/\\/deepermail.com\\/wp-content\\/litespeed\\/avatar\\/d30e334a2efb0cd041a8fb57f4f1d0de.jpg?ver=1795782291\",\"contentUrl\":\"https:\\/\\/deepermail.com\\/wp-content\\/litespeed\\/avatar\\/d30e334a2efb0cd041a8fb57f4f1d0de.jpg?ver=1795782291\",\"caption\":\"Alex\"},\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/deepermail.com\\/author\\/alex\\/\"}}]}\u003c/script\u003e\n\u003c!-- / Yoast SEO plugin. --\u003e",
+        "yoast_head_json":  {
+                                "title":  "Alex, Author at Deeper Mail",
+                                "robots":  {
+                                               "index":  "noindex",
+                                               "follow":  "follow"
+                                           },
+                                "og_locale":  "en_US",
+                                "og_type":  "profile",
+                                "og_title":  "Alex, Author at Deeper Mail",
+                                "og_url":  "https://deepermail.com/author/alex/",
+                                "og_site_name":  "Deeper Mail",
+                                "og_image":  [
+                                                 {
+                                                     "url":  "https://deepermail.com/wp-content/litespeed/avatar/8205eafb7cc9d01bc469bf6bab661e8f.jpg?ver=1795260303",
+                                                     "type":  "",
+                                                     "width":  "",
+                                                     "height":  ""
+                                                 }
+                                             ],
+                                "twitter_card":  "summary_large_image",
+                                "schema":  {
+                                               "@context":  "https://schema.org",
+                                               "@graph":  [
+                                                              {
+                                                                  "@type":  "ProfilePage",
+                                                                  "@id":  "https://deepermail.com/author/alex/",
+                                                                  "url":  "https://deepermail.com/author/alex/",
+                                                                  "name":  "Alex, Author at Deeper Mail",
+                                                                  "isPartOf":  {
+                                                                                   "@id":  "https://deepermail.com/#website"
+                                                                               },
+                                                                  "breadcrumb":  {
+                                                                                     "@id":  "https://deepermail.com/author/alex/#breadcrumb"
+                                                                                 },
+                                                                  "inLanguage":  "en-US",
+                                                                  "potentialAction":  [
+                                                                                          {
+                                                                                              "@type":  "ReadAction",
+                                                                                              "target":  [
+                                                                                                             "https://deepermail.com/author/alex/"
+                                                                                                         ]
+                                                                                          }
+                                                                                      ]
+                                                              },
+                                                              {
+                                                                  "@type":  "BreadcrumbList",
+                                                                  "@id":  "https://deepermail.com/author/alex/#breadcrumb",
+                                                                  "itemListElement":  [
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  1,
+                                                                                              "name":  "Home",
+                                                                                              "item":  "https://deepermail.com/"
+                                                                                          },
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  2,
+                                                                                              "name":  "Archives for Alex"
+                                                                                          }
+                                                                                      ]
+                                                              },
+                                                              {
+                                                                  "@type":  "WebSite",
+                                                                  "@id":  "https://deepermail.com/#website",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "name":  "Deeper Mail",
+                                                                  "description":  "Deeper Mail: Grow Your Business with Effective Email Marketing.",
+                                                                  "publisher":  {
+                                                                                    "@id":  "https://deepermail.com/#organization"
+                                                                                },
+                                                                  "potentialAction":  [
+                                                                                          {
+                                                                                              "@type":  "SearchAction",
+                                                                                              "target":  {
+                                                                                                             "@type":  "EntryPoint",
+                                                                                                             "urlTemplate":  "https://deepermail.com/?s={search_term_string}"
+                                                                                                         },
+                                                                                              "query-input":  {
+                                                                                                                  "@type":  "PropertyValueSpecification",
+                                                                                                                  "valueRequired":  true,
+                                                                                                                  "valueName":  "search_term_string"
+                                                                                                              }
+                                                                                          }
+                                                                                      ],
+                                                                  "inLanguage":  "en-US"
+                                                              },
+                                                              {
+                                                                  "@type":  "Organization",
+                                                                  "@id":  "https://deepermail.com/#organization",
+                                                                  "name":  "Deeper Mail",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "logo":  {
+                                                                               "@type":  "ImageObject",
+                                                                               "inLanguage":  "en-US",
+                                                                               "@id":  "https://deepermail.com/#/schema/logo/image/",
+                                                                               "url":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "contentUrl":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "width":  500,
+                                                                               "height":  500,
+                                                                               "caption":  "Deeper Mail"
+                                                                           },
+                                                                  "image":  {
+                                                                                "@id":  "https://deepermail.com/#/schema/logo/image/"
+                                                                            }
+                                                              },
+                                                              {
+                                                                  "@type":  "Person",
+                                                                  "@id":  "https://deepermail.com/#/schema/person/6bf21e02fe9669056531792853f23813",
+                                                                  "name":  "Alex",
+                                                                  "image":  {
+                                                                                "@type":  "ImageObject",
+                                                                                "inLanguage":  "en-US",
+                                                                                "@id":  "https://deepermail.com/wp-content/litespeed/avatar/d30e334a2efb0cd041a8fb57f4f1d0de.jpg?ver=1795782291",
+                                                                                "url":  "https://deepermail.com/wp-content/litespeed/avatar/d30e334a2efb0cd041a8fb57f4f1d0de.jpg?ver=1795782291",
+                                                                                "contentUrl":  "https://deepermail.com/wp-content/litespeed/avatar/d30e334a2efb0cd041a8fb57f4f1d0de.jpg?ver=1795782291",
+                                                                                "caption":  "Alex"
+                                                                            },
+                                                                  "mainEntityOfPage":  {
+                                                                                           "@id":  "https://deepermail.com/author/alex/"
+                                                                                       }
+                                                              }
+                                                          ]
+                                           }
+                            },
+        "_links":  {
+                       "self":  [
+                                    {
+                                        "href":  "https://deepermail.com/wp-json/wp/v2/users/2",
+                                        "targetHints":  {
+                                                            "allow":  [
+                                                                          "GET"
+                                                                      ]
+                                                        }
+                                    }
+                                ],
+                       "collection":  [
+                                          {
+                                              "href":  "https://deepermail.com/wp-json/wp/v2/users"
+                                          }
+                                      ]
+                   }
+    },
+    {
+        "id":  1,
+        "name":  "Sam",
+        "url":  "https://deepermail.com",
+        "description":  "",
+        "link":  "https://deepermail.com/author/admin/",
+        "slug":  "admin",
+        "avatar_urls":  {
+                            "24":  "https://deepermail.com/wp-content/litespeed/avatar/8b8b16307f5942ce803e4c572752cffa.jpg?ver=1795820627",
+                            "48":  "https://deepermail.com/wp-content/litespeed/avatar/809ddfdc95fa76db333d38c6d392f27f.jpg?ver=1795820627",
+                            "96":  "https://deepermail.com/wp-content/litespeed/avatar/3a1c0a964375b536bd588b7a7fb09b06.jpg?ver=1795731014"
+                        },
+        "meta":  [
+
+                 ],
+        "yoast_head":  "\u003c!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ --\u003e\n\u003ctitle\u003eSam, Author at Deeper Mail\u003c/title\u003e\n\u003cmeta name=\"robots\" content=\"noindex, follow\" /\u003e\n\u003cmeta property=\"og:locale\" content=\"en_US\" /\u003e\n\u003cmeta property=\"og:type\" content=\"profile\" /\u003e\n\u003cmeta property=\"og:title\" content=\"Sam, Author at Deeper Mail\" /\u003e\n\u003cmeta property=\"og:url\" content=\"https://deepermail.com/author/admin/\" /\u003e\n\u003cmeta property=\"og:site_name\" content=\"Deeper Mail\" /\u003e\n\u003cmeta property=\"og:image\" content=\"https://deepermail.com/wp-content/litespeed/avatar/cddc6f67b94f0b6dc8ef7719d8e6024d.jpg?ver=1794987586\" /\u003e\n\u003cmeta name=\"twitter:card\" content=\"summary_large_image\" /\u003e\n\u003cscript type=\"application/ld+json\" class=\"yoast-schema-graph\"\u003e{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"ProfilePage\",\"@id\":\"https:\\/\\/deepermail.com\\/author\\/admin\\/\",\"url\":\"https:\\/\\/deepermail.com\\/author\\/admin\\/\",\"name\":\"Sam, Author at Deeper Mail\",\"isPartOf\":{\"@id\":\"https:\\/\\/deepermail.com\\/#website\"},\"breadcrumb\":{\"@id\":\"https:\\/\\/deepermail.com\\/author\\/admin\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/deepermail.com\\/author\\/admin\\/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/deepermail.com\\/author\\/admin\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/deepermail.com\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Archives for Sam\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/deepermail.com\\/#website\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"name\":\"Deeper Mail\",\"description\":\"Deeper Mail: Grow Your Business with Effective Email Marketing.\",\"publisher\":{\"@id\":\"https:\\/\\/deepermail.com\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/deepermail.com\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/deepermail.com\\/#organization\",\"name\":\"Deeper Mail\",\"url\":\"https:\\/\\/deepermail.com\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"contentUrl\":\"https:\\/\\/deepermail.com\\/wp-content\\/uploads\\/2024\\/04\\/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png\",\"width\":500,\"height\":500,\"caption\":\"Deeper Mail\"},\"image\":{\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/deepermail.com\\/#\\/schema\\/person\\/d2f2b0c9b283a75f2aa38ef569a153f7\",\"name\":\"Sam\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/deepermail.com\\/wp-content\\/litespeed\\/avatar\\/3a1c0a964375b536bd588b7a7fb09b06.jpg?ver=1795731014\",\"url\":\"https:\\/\\/deepermail.com\\/wp-content\\/litespeed\\/avatar\\/3a1c0a964375b536bd588b7a7fb09b06.jpg?ver=1795731014\",\"contentUrl\":\"https:\\/\\/deepermail.com\\/wp-content\\/litespeed\\/avatar\\/3a1c0a964375b536bd588b7a7fb09b06.jpg?ver=1795731014\",\"caption\":\"Sam\"},\"sameAs\":[\"https:\\/\\/deepermail.com\"],\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/deepermail.com\\/author\\/admin\\/\"}}]}\u003c/script\u003e\n\u003c!-- / Yoast SEO plugin. --\u003e",
+        "yoast_head_json":  {
+                                "title":  "Sam, Author at Deeper Mail",
+                                "robots":  {
+                                               "index":  "noindex",
+                                               "follow":  "follow"
+                                           },
+                                "og_locale":  "en_US",
+                                "og_type":  "profile",
+                                "og_title":  "Sam, Author at Deeper Mail",
+                                "og_url":  "https://deepermail.com/author/admin/",
+                                "og_site_name":  "Deeper Mail",
+                                "og_image":  [
+                                                 {
+                                                     "url":  "https://deepermail.com/wp-content/litespeed/avatar/cddc6f67b94f0b6dc8ef7719d8e6024d.jpg?ver=1794987586",
+                                                     "type":  "",
+                                                     "width":  "",
+                                                     "height":  ""
+                                                 }
+                                             ],
+                                "twitter_card":  "summary_large_image",
+                                "schema":  {
+                                               "@context":  "https://schema.org",
+                                               "@graph":  [
+                                                              {
+                                                                  "@type":  "ProfilePage",
+                                                                  "@id":  "https://deepermail.com/author/admin/",
+                                                                  "url":  "https://deepermail.com/author/admin/",
+                                                                  "name":  "Sam, Author at Deeper Mail",
+                                                                  "isPartOf":  {
+                                                                                   "@id":  "https://deepermail.com/#website"
+                                                                               },
+                                                                  "breadcrumb":  {
+                                                                                     "@id":  "https://deepermail.com/author/admin/#breadcrumb"
+                                                                                 },
+                                                                  "inLanguage":  "en-US",
+                                                                  "potentialAction":  [
+                                                                                          {
+                                                                                              "@type":  "ReadAction",
+                                                                                              "target":  [
+                                                                                                             "https://deepermail.com/author/admin/"
+                                                                                                         ]
+                                                                                          }
+                                                                                      ]
+                                                              },
+                                                              {
+                                                                  "@type":  "BreadcrumbList",
+                                                                  "@id":  "https://deepermail.com/author/admin/#breadcrumb",
+                                                                  "itemListElement":  [
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  1,
+                                                                                              "name":  "Home",
+                                                                                              "item":  "https://deepermail.com/"
+                                                                                          },
+                                                                                          {
+                                                                                              "@type":  "ListItem",
+                                                                                              "position":  2,
+                                                                                              "name":  "Archives for Sam"
+                                                                                          }
+                                                                                      ]
+                                                              },
+                                                              {
+                                                                  "@type":  "WebSite",
+                                                                  "@id":  "https://deepermail.com/#website",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "name":  "Deeper Mail",
+                                                                  "description":  "Deeper Mail: Grow Your Business with Effective Email Marketing.",
+                                                                  "publisher":  {
+                                                                                    "@id":  "https://deepermail.com/#organization"
+                                                                                },
+                                                                  "potentialAction":  [
+                                                                                          {
+                                                                                              "@type":  "SearchAction",
+                                                                                              "target":  {
+                                                                                                             "@type":  "EntryPoint",
+                                                                                                             "urlTemplate":  "https://deepermail.com/?s={search_term_string}"
+                                                                                                         },
+                                                                                              "query-input":  {
+                                                                                                                  "@type":  "PropertyValueSpecification",
+                                                                                                                  "valueRequired":  true,
+                                                                                                                  "valueName":  "search_term_string"
+                                                                                                              }
+                                                                                          }
+                                                                                      ],
+                                                                  "inLanguage":  "en-US"
+                                                              },
+                                                              {
+                                                                  "@type":  "Organization",
+                                                                  "@id":  "https://deepermail.com/#organization",
+                                                                  "name":  "Deeper Mail",
+                                                                  "url":  "https://deepermail.com/",
+                                                                  "logo":  {
+                                                                               "@type":  "ImageObject",
+                                                                               "inLanguage":  "en-US",
+                                                                               "@id":  "https://deepermail.com/#/schema/logo/image/",
+                                                                               "url":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "contentUrl":  "https://deepermail.com/wp-content/uploads/2024/04/9623332c-ae43-4f40-b64b-6dc062ff9ed8.png",
+                                                                               "width":  500,
+                                                                               "height":  500,
+                                                                               "caption":  "Deeper Mail"
+                                                                           },
+                                                                  "image":  {
+                                                                                "@id":  "https://deepermail.com/#/schema/logo/image/"
+                                                                            }
+                                                              },
+                                                              {
+                                                                  "@type":  "Person",
+                                                                  "@id":  "https://deepermail.com/#/schema/person/d2f2b0c9b283a75f2aa38ef569a153f7",
+                                                                  "name":  "Sam",
+                                                                  "image":  {
+                                                                                "@type":  "ImageObject",
+                                                                                "inLanguage":  "en-US",
+                                                                                "@id":  "https://deepermail.com/wp-content/litespeed/avatar/3a1c0a964375b536bd588b7a7fb09b06.jpg?ver=1795731014",
+                                                                                "url":  "https://deepermail.com/wp-content/litespeed/avatar/3a1c0a964375b536bd588b7a7fb09b06.jpg?ver=1795731014",
+                                                                                "contentUrl":  "https://deepermail.com/wp-content/litespeed/avatar/3a1c0a964375b536bd588b7a7fb09b06.jpg?ver=1795731014",
+                                                                                "caption":  "Sam"
+                                                                            },
+                                                                  "sameAs":  [
+                                                                                 "https://deepermail.com"
+                                                                             ],
+                                                                  "mainEntityOfPage":  {
+                                                                                           "@id":  "https://deepermail.com/author/admin/"
+                                                                                       }
+                                                              }
+                                                          ]
+                                           }
+                            },
+        "_links":  {
+                       "self":  [
+                                    {
+                                        "href":  "https://deepermail.com/wp-json/wp/v2/users/1",
+                                        "targetHints":  {
+                                                            "allow":  [
+                                                                          "GET"
+                                                                      ]
+                                                        }
+                                    }
+                                ],
+                       "collection":  [
+                                          {
+                                              "href":  "https://deepermail.com/wp-json/wp/v2/users"
+                                          }
+                                      ]
+                   }
+    }
+]
