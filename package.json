@@ -1,0 +1,8 @@
+{
+  "name": "deeper-mail",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}
