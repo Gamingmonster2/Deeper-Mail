@@ -1,0 +1,11 @@
+# Copy to .dev.vars locally (never commit) and add the same values as Cloudflare secrets.
+TELEGRAM_BOT_TOKEN=replace-with-bot-token
+TELEGRAM_CHAT_ID=replace-with-your-chat-id
+# Optional: display name shown at the top of Telegram messages for this site
+SITE_NAME=Deeper Mail
+# Optional: topic/thread id inside a Telegram supergroup
+# TELEGRAM_THREAD_ID=123
+# Optional: route different sites to different chats with the same bot
+# SITE_CHAT_IDS={"deeper mail":"123456789","w.com.ly":"987654321"}
+# Optional: enable after adding Turnstile widget to forms
+# TURNSTILE_SECRET_KEY=replace-with-turnstile-secret

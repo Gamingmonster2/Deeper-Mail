@@ -72,8 +72,38 @@ form input,form textarea{width:100%;padding:.8rem;border:1px solid #cfdbe7;borde
 form label{display:block;margin:.6rem 0 .3rem;font-weight:600}
 form button{margin-top:1rem}
 .notice{padding:1rem;border-radius:8px;background:var(--p8);color:var(--p4)}
-@media (max-width:700px){.content{padding:1rem}.nav{flex-direction:column;align-items:flex-start}}
+.floating-feedback{position:fixed;right:1rem;bottom:1rem;z-index:50;font-family:inherit}
+.floating-feedback>summary{list-style:none;background:var(--p1);color:#fff;padding:.85rem 1.1rem;border-radius:999px;cursor:pointer;box-shadow:0 8px 24px rgba(11,99,169,.25);font-weight:600}
+.floating-feedback>summary::-webkit-details-marker{display:none}
+.feedback-panel{position:absolute;right:0;bottom:3.4rem;width:min(360px,calc(100vw - 2rem));background:#fff;border:1px solid #e7edf3;border-radius:var(--radius);padding:1rem;box-shadow:0 12px 40px rgba(25,35,49,.18)}
+.feedback-panel h2{font-size:1.1rem;margin:0 0 .5rem}
+.feedback-panel .notice{padding:.6rem;font-size:.85rem;margin:0 0 .5rem}
+.feedback-panel label{margin:.4rem 0 .2rem;font-size:.9rem}
+.feedback-panel input,.feedback-panel textarea{padding:.6rem;font-size:.95rem}
+.feedback-panel .form-status{font-size:.85rem;margin:.5rem 0 0}
+@media (max-width:700px){.content{padding:1rem}.nav{flex-direction:column;align-items:flex-start}.feedback-panel{right:-.25rem}}
 `;
+
+function feedbackWidget() {
+  return `<details class="floating-feedback">
+    <summary>💬 Quick feedback</summary>
+    <div class="feedback-panel">
+      <h2>Send quick feedback</h2>
+      <p class="notice">No sign-up. Your note goes straight to the site owner.</p>
+      <form name="feedback" method="POST" action="/api/feedback" class="telegram-form">
+        <input type="hidden" name="site_name" value="${esc(site.name)}">
+        <input type="hidden" name="page" value="">
+        <input type="hidden" name="kind" value="feedback">
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label>Your note<textarea name="message" rows="4" required placeholder="What did you like or what should we improve?"></textarea></label>
+        <label>Name <span class="small">(optional)</span><input name="name" placeholder="Anonymous"></label>
+        <label>Email <span class="small">(optional)</span><input name="email" type="email" placeholder="you@example.com"></label>
+        <button class="btn" type="submit">Send feedback</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </details>`;
+}
 
 function layout({ title, description = site.description, canonicalPath = '/', body, type='website' }) {
   const canonical = site.url + (canonicalPath === '/' ? '/' : canonicalPath.endsWith('/') ? canonicalPath : canonicalPath + '/');
@@ -122,6 +152,34 @@ function layout({ title, description = site.description, canonicalPath = '/', bo
       <p class="small">© ${new Date().getFullYear()} ${esc(site.name)}. All rights reserved.</p>
     </div>
   </footer>
+  ${feedbackWidget()}
+  <script>
+  document.addEventListener('submit', async function (e) {
+    const form = e.target.closest('form.telegram-form');
+    if (!form) return;
+    e.preventDefault();
+    const status = form.querySelector('.form-status');
+    const button = form.querySelector('button[type="submit"]');
+    const pageInput = form.querySelector('input[name="page"]');
+    if (pageInput) pageInput.value = location.href;
+    if (status) status.textContent = 'Sending…';
+    if (button) button.disabled = true;
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        if (status) status.textContent = data.message || 'Sent successfully.';
+        form.reset();
+      } else {
+        if (status) status.textContent = data.error || 'Something went wrong. Please try again.';
+      }
+    } catch (err) {
+      if (status) status.textContent = 'Network error. Please try again.';
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+  </script>
 </body>
 </html>`;
 }
@@ -145,9 +203,36 @@ function renderPostCard(post) {
   </article>`;
 }
 
+function messageForm({ kind, title, cta }) {
+  const labels = {
+    contact: 'Send a message',
+    feedback: 'Send website feedback',
+    comment: 'Leave a comment',
+  };
+  const contact = kind === 'contact';
+  const nameRequired = contact ? 'required' : '';
+  const emailRequired = contact ? 'required' : '';
+  return `<section class="content">
+    <h2>${title || labels[kind] || 'Send a message'}</h2>
+    <p class="notice">${contact ? 'Send your name, email and message. I will reply later.' : 'No sign-up needed. Your message goes straight to the site owner.'}</p>
+    <form name="${kind}" method="POST" action="/api/${kind}" class="telegram-form">
+      <input type="hidden" name="site_name" value="${esc(site.name)}">
+      <input type="hidden" name="page" value="">
+      <input type="hidden" name="kind" value="${kind}">
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label>Name ${contact ? '' : '<span class="small">(optional)</span>'}<input name="name" ${nameRequired} placeholder="${contact ? '' : 'Anonymous'}"></label>
+      <label>Email ${contact ? '' : '<span class="small">(optional)</span>'}<input name="email" type="email" ${emailRequired} placeholder="${contact ? '' : 'you@example.com'}"></label>
+      <label>${contact ? 'Message' : 'Your comment'}<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn" type="submit">${cta || 'Send'}</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>`;
+}
+
 function postBody(post) {
   const cats = (post.categories||[]).map(id => catById.get(id)).filter(Boolean);
   const author = userById.get(post.author);
+  const title = stripHtml(post.title?.rendered || 'Post');
   return `<main class="container">
     <article class="content prose">
       <div>${cats.map(c=>`<a class="badge" href="${esc(slugFromLink(c.link))}/">${esc(c.name)}</a>`).join('')}</div>
@@ -155,6 +240,7 @@ function postBody(post) {
       <div class="meta">${esc(fmtDate(post.date))}${author ? ` · By ${esc(author.name)}` : ''}</div>
       ${post.content?.rendered || ''}
     </article>
+    ${messageForm({ kind: 'comment', title: 'Leave a comment', cta: 'Send comment' }).replace('<input type="hidden" name="page" value="">', `<input type="hidden" name="page" value="${esc(title)}">`)}
   </main>`;
 }
 
@@ -164,10 +250,8 @@ function pageBody(page) {
   const isContact = page.slug === 'contact';
   const isFaq = page.slug === 'faq';
   let extra = '';
-  if (isContact) {
-    extra = `<section class="content"><h2>Send a message</h2><p class="notice">First static version: form delivery will be connected to Telegram/Pages Function in the next step.</p>
-    <form name="contact" method="POST" data-static="true"><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label><label>Message<textarea name="message" rows="5" required></textarea></label><button class="btn" type="submit">Send</button></form></section>`;
-  }
+  if (isContact) extra = messageForm({ kind: 'contact', title: 'Send a message', cta: 'Send message' });
+  if (isFaq) extra += messageForm({ kind: 'feedback', title: "Can't find an answer? Send feedback", cta: 'Send feedback' });
   return `<main class="container">
     <section class="content prose">
       <h1 class="page-title">${title}</h1>
