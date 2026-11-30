@@ -4,12 +4,14 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
 const dataDir = path.join(root, 'data');
+const publicDir = path.join(root, 'public');
 
 const readJson = (f) => JSON.parse(fs.readFileSync(path.join(dataDir, f), 'utf8').replace(/^\uFEFF/, ''));
 const posts = readJson('posts.json');
 const pages = readJson('pages.json');
 const categories = readJson('categories.json');
 const users = readJson('users.json');
+const media = readJson('media.json');
 
 const site = {
   name: 'Deeper Mail',
@@ -19,12 +21,31 @@ const site = {
 
 const catById = new Map(categories.map(c => [c.id, c]));
 const userById = new Map(users.map(u => [u.id, u]));
+const mediaById = new Map(media.map(m => [m.id, m]));
+
+function mediaUrl(id) {
+  const m = mediaById.get(id);
+  if (!m?.source_url) return null;
+  return rewriteContent(m.source_url);
+}
 
 function ensureDir(p) { fs.mkdirSync(p, { recursive: true }); }
 function cleanDist() {
   fs.rmSync(dist, { recursive: true, force: true });
   ensureDir(dist);
 }
+
+function copyPublic() {
+  if (!fs.existsSync(publicDir)) return;
+  fs.cpSync(publicDir, dist, { recursive: true, force: true });
+}
+function rewriteContent(html = '') {
+  return html
+    .replace(/https?:\/\/(?:www\.)?deepermail\.com\/wp-content\//g, '/wp-content/')
+    .replace(/https?:\/\/(?:www\.)?deepermail\.com\/wp-includes\//g, '/wp-includes/')
+    .replace(/https?:\/\/(?:www\.)?deepermail\.com/g, '');
+}
+
 function slugFromLink(link) {
   try {
     const u = new URL(link);
@@ -195,7 +216,10 @@ function renderPostCard(post) {
   const author = userById.get(post.author);
   const p = slugFromLink(post.link);
   const excerpt = stripHtml(post.excerpt?.rendered || post.content?.rendered || '').slice(0, 180);
+  const img = mediaUrl(post.featured_media);
+  const alt = esc(stripHtml(post.title?.rendered || ''));
   return `<article class="card">
+    ${img ? `<a href="${esc(p)}/"><img src="${esc(img)}" alt="${alt}" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:.75rem"></a>` : ''}
     <div>${cats.map(c=>`<a class="badge" href="${esc(slugFromLink(c.link))}/">${esc(c.name)}</a>`).join('')}</div>
     <h3><a href="${esc(p)}/">${post.title?.rendered || 'Untitled'}</a></h3>
     <div class="meta">${esc(fmtDate(post.date))}${author ? ` · ${esc(author.name)}` : ''}</div>
@@ -233,12 +257,15 @@ function postBody(post) {
   const cats = (post.categories||[]).map(id => catById.get(id)).filter(Boolean);
   const author = userById.get(post.author);
   const title = stripHtml(post.title?.rendered || 'Post');
+  const img = mediaUrl(post.featured_media);
+  const alt = esc(title);
   return `<main class="container">
     <article class="content prose">
       <div>${cats.map(c=>`<a class="badge" href="${esc(slugFromLink(c.link))}/">${esc(c.name)}</a>`).join('')}</div>
       <h1 class="post-title">${post.title?.rendered || ''}</h1>
       <div class="meta">${esc(fmtDate(post.date))}${author ? ` · By ${esc(author.name)}` : ''}</div>
-      ${post.content?.rendered || ''}
+      ${img ? `<img src="${esc(img)}" alt="${alt}" style="width:100%;max-height:460px;object-fit:cover;border-radius:12px;margin:0 0 1.5rem">` : ''}
+      ${rewriteContent(post.content?.rendered || '')}
     </article>
     ${messageForm({ kind: 'comment', title: 'Leave a comment', cta: 'Send comment' }).replace('<input type="hidden" name="page" value="">', `<input type="hidden" name="page" value="${esc(title)}">`)}
   </main>`;
@@ -246,7 +273,7 @@ function postBody(post) {
 
 function pageBody(page) {
   const title = page.title?.rendered || '';
-  const content = page.content?.rendered || '';
+  const content = rewriteContent(page.content?.rendered || '');
   const isContact = page.slug === 'contact';
   const isFaq = page.slug === 'faq';
   let extra = '';
@@ -262,6 +289,7 @@ function pageBody(page) {
 }
 
 cleanDist();
+copyPublic();
 fs.writeFileSync(path.join(dist, '_headers'), `/wp-content/uploads/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`, 'utf8');
 fs.writeFileSync(path.join(dist, '_redirects'), `# Add redirects here as needed\n`, 'utf8');
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`, 'utf8');
