@@ -34,6 +34,30 @@ export default {
       });
     }
 
-    return env.ASSETS.fetch(request);
+    return serveAssets(request, env);
   },
 };
+
+async function serveAssets(request, env) {
+  const res = await env.ASSETS.fetch(request);
+  const ct = res.headers.get('content-type') || '';
+  const ga = env.GA_MEASUREMENT_ID;
+  const verif = env.GOOGLE_SITE_VERIFICATION;
+  if (!ct.includes('text/html') || (!ga && !verif)) return res;
+  return new HTMLRewriter()
+    .on('head', {
+      element(el) {
+        if (verif) {
+          const safe = String(verif).replace(/[^A-Za-z0-9_\-]/g, '');
+          if (safe) el.prepend(`<meta name="google-site-verification" content="${safe}">`, { html: true });
+        }
+        if (ga) {
+          const safe = String(ga).replace(/[^A-Za-z0-9_\-]/g, '');
+          if (safe) {
+            el.append(`<script async src="https://www.googletagmanager.com/gtag/js?id=${safe}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${safe}');</script>`, { html: true });
+          }
+        }
+      },
+    })
+    .transform(res);
+}

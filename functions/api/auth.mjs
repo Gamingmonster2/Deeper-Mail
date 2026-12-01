@@ -23,23 +23,54 @@ function clean(input, max = 500) {
 }
 
 async function upsertUser(env, profile) {
-  if (!env.DB) throw new Error('Database is not available.');
-  const existing = await env.DB.prepare('SELECT id, email, name, picture FROM users WHERE google_sub = ?').bind(profile.sub).first();
-  if (existing) {
-    await env.DB.prepare(
-      "UPDATE users SET email = ?, name = ?, picture = ?, last_seen_at = datetime('now') WHERE id = ?"
-    ).bind(profile.email, profile.name, profile.picture, existing.id).run();
-    return { id: existing.id, email: profile.email || existing.email, name: profile.name || existing.name, picture: profile.picture || existing.picture };
+  if (!env.DB && !env.KV) throw new Error('No storage is available.');
+  // D1 first
+  if (env.DB) {
+    try {
+      const existing = await env.DB.prepare('SELECT id, email, name, picture FROM users WHERE google_sub = ?').bind(profile.sub).first();
+      if (existing) {
+        await env.DB.prepare(
+          "UPDATE users SET email = ?, name = ?, picture = ?, last_seen_at = datetime('now') WHERE id = ?"
+        ).bind(profile.email, profile.name, profile.picture, existing.id).run();
+        return { id: existing.id, email: profile.email || existing.email, name: profile.name || existing.name, picture: profile.picture || existing.picture };
+      }
+      const result = await env.DB.prepare(
+        "INSERT INTO users (google_sub, email, name, picture, last_seen_at) VALUES (?, ?, ?, ?, datetime('now'))"
+      ).bind(profile.sub, profile.email, profile.name, profile.picture).run();
+      return { id: result.meta?.last_row_id, email: profile.email, name: profile.name, picture: profile.picture };
+    } catch (e) {
+      console.error('D1 user write failed, falling back to KV:', String(e?.message || e));
+    }
   }
-  const result = await env.DB.prepare(
-    "INSERT INTO users (google_sub, email, name, picture, last_seen_at) VALUES (?, ?, ?, ?, datetime('now'))"
-  ).bind(profile.sub, profile.email, profile.name, profile.picture).run();
-  return { id: result.meta?.last_row_id, email: profile.email, name: profile.name, picture: profile.picture };
+  // KV fallback
+  const key = `u:${profile.sub}`;
+  const existing = JSON.parse((await env.KV.get(key)) || 'null');
+  const row = {
+    sub: profile.sub,
+    email: profile.email || (existing && existing.email) || '',
+    name: profile.name || (existing && existing.name) || '',
+    picture: profile.picture || (existing && existing.picture) || '',
+    created_at: (existing && existing.created_at) || new Date().toISOString(),
+    last_seen_at: new Date().toISOString(),
+  };
+  await env.KV.put(key, JSON.stringify(row));
+  return { id: null, email: row.email, name: row.name, picture: row.picture };
 }
 
 async function userRowBySub(env, sub) {
-  if (!env.DB) return null;
-  return env.DB.prepare('SELECT id, google_sub, email, name, picture FROM users WHERE google_sub = ?').bind(sub).first();
+  if (env.DB) {
+    try {
+      const row = await env.DB.prepare('SELECT id, google_sub, email, name, picture FROM users WHERE google_sub = ?').bind(sub).first();
+      if (row) return row;
+    } catch { /* fall back to KV */ }
+  }
+  if (env.KV) {
+    try {
+      const raw = await env.KV.get(`u:${sub}`);
+      if (raw) return JSON.parse(raw);
+    } catch { /* ignore */ }
+  }
+  return null;
 }
 
 export async function handleAuthGoogle({ request, env }) {
@@ -60,7 +91,7 @@ export async function handleAuthGoogle({ request, env }) {
     return json({ error: 'The account database is unavailable right now. Please try again later.' }, 503);
   }
 
-  const token = await signSession({ sub: profile.sub, uid: user.id }, env.SESSION_SECRET);
+  const token = await signSession({ sub: profile.sub }, env.SESSION_SECRET);
   return json(
     { ok: true, user: { email: user.email, name: user.name, picture: user.picture } },
     200,
@@ -84,24 +115,47 @@ export async function handleAuthLogout({ request }) {
   return json({ ok: true }, 200, { 'set-cookie': sessionCookieHeader(null, { clear: true }) });
 }
 
-async function userIdForRequest(request, env) {
+async function subForRequest(request, env) {
   const token = sessionCookieValue(request);
   if (!token || !env.SESSION_SECRET) return null;
   const payload = await verifySession(token, env.SESSION_SECRET);
-  if (!payload?.uid) return null;
-  return payload.uid;
+  if (!payload?.sub) return null;
+  return payload.sub;
+}
+
+async function readBookmarks(env, sub) {
+  const raw = await env.KV.get(`bm:${sub}`);
+  try { return raw ? JSON.parse(raw) : []; } catch { return []; }
+}
+
+async function writeBookmarks(env, sub, list) {
+  await env.KV.put(`bm:${sub}`, JSON.stringify(list.slice(0, 200)));
 }
 
 export async function handleBookmarks({ request, env, method }) {
-  const uid = await userIdForRequest(request, env);
-  if (!uid) return json({ error: 'Please sign in to save articles.' }, 401);
-  if (!env.DB) return json({ error: 'The account database is unavailable right now.' }, 503);
+  const sub = await subForRequest(request, env);
+  if (!sub) return json({ error: 'Please sign in to save articles.' }, 401);
+  if (!env.KV && !env.DB) return json({ error: 'The account storage is unavailable right now.' }, 503);
+
+  let marks;
+  if (env.KV) {
+    marks = await readBookmarks(env, sub);
+  } else {
+    try {
+      const row = await env.DB.prepare('SELECT id FROM users WHERE google_sub = ?').bind(sub).first();
+      if (!row) return json({ bookmarks: [] });
+      if (method === 'GET') {
+        const rows = await env.DB.prepare('SELECT slug, title, url, created_at FROM bookmarks WHERE user_id = ? ORDER BY created_at DESC, id DESC').bind(row.id).all();
+        return json({ bookmarks: rows.results || [] });
+      }
+      marks = []; // D1-only paths below
+    } catch {
+      return json({ error: 'The account storage is unavailable right now.' }, 503);
+    }
+  }
 
   if (method === 'GET') {
-    const rows = await env.DB.prepare(
-      'SELECT slug, title, url, created_at FROM bookmarks WHERE user_id = ? ORDER BY created_at DESC, id DESC'
-    ).bind(uid).all();
-    return json({ bookmarks: rows.results || [] });
+    return json({ bookmarks: marks });
   }
 
   let body = {};
@@ -109,6 +163,30 @@ export async function handleBookmarks({ request, env, method }) {
   const slug = clean(body.slug, 300);
   if (!slug) return json({ error: 'Missing article identifier.' }, 400);
 
+  if (env.KV) {
+    if (method === 'POST') {
+      const exists = marks.some(m => m.slug === slug);
+      if (!exists) {
+        marks.unshift({
+          slug,
+          title: clean(body.title, 300) || slug,
+          url: clean(body.url, 500) || ('/' + slug + '/'),
+          created_at: new Date().toISOString(),
+        });
+        await writeBookmarks(env, sub, marks);
+      }
+      return json({ ok: true, saved: true });
+    }
+    if (method === 'DELETE') {
+      await writeBookmarks(env, sub, marks.filter(m => m.slug !== slug));
+      return json({ ok: true, saved: false });
+    }
+    return json({ error: 'Method not allowed' }, 405);
+  }
+
+  // D1-only fallback path (no KV binding)
+  const uid = (await env.DB.prepare('SELECT id FROM users WHERE google_sub = ?').bind(sub).first())?.id;
+  if (!uid) return json({ error: 'Account not found. Please sign in again.' }, 401);
   if (method === 'POST') {
     const title = clean(body.title, 300) || slug;
     const url = clean(body.url, 500) || ('/' + slug + '/');
@@ -117,12 +195,10 @@ export async function handleBookmarks({ request, env, method }) {
     ).bind(uid, slug, title, url).run();
     return json({ ok: true, saved: true });
   }
-
   if (method === 'DELETE') {
     await env.DB.prepare('DELETE FROM bookmarks WHERE user_id = ? AND slug = ?').bind(uid, slug).run();
     return json({ ok: true, saved: false });
   }
-
   return json({ error: 'Method not allowed' }, 405);
 }
 

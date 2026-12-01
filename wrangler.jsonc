@@ -11,13 +11,19 @@
     "SITE_NAME": "Deeper Mail",
     "RATE_LIMIT_MAX": "8",
     "RATE_LIMIT_WINDOW_MIN": "10",
-    "GOOGLE_CLIENT_ID": ""
+    "GOOGLE_CLIENT_ID": "466646972804-n3qdg8eq955apvl23ntk2se9kuh43ec9.apps.googleusercontent.com"
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "deeper-mail-inbox",
       "database_id": "4273094b-685e-4999-abd9-74ed2f8f43cf"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "6354f9c703e742a2988cbcab1ddb17ab"
     }
   ],
   "assets": {

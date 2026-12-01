@@ -20,10 +20,16 @@ SITE_CHAT_IDS=
 TURNSTILE_SECRET_KEY=
 TURNSTILE_SITE_KEY=
 
-# Google Sign-In (public client id can also live in wrangler.jsonc vars)
+# Google Sign-In (public client id is set in wrangler.jsonc vars)
 # Create it in Google Cloud -> APIs & Services -> Credentials -> OAuth client ID (Web)
 # Authorized JavaScript origins: https://deeper-mail.safealigoog.workers.dev and https://deepermail.com
-GOOGLE_CLIENT_ID=
+# (add GOOGLE_CLIENT_ID in the Cloudflare dashboard only if it is NOT in wrangler.jsonc)
+
+# Optional: Google Analytics (GA4) + Search Console verification.
+# Add these in the Cloudflare dashboard as plain text vars (do NOT put them in wrangler.jsonc,
+# or every deploy would overwrite them).
+GA_MEASUREMENT_ID=
+GOOGLE_SITE_VERIFICATION=
 
 # Required for Google Sign-In sessions (any long random string, e.g. openssl rand -hex 32)
 SESSION_SECRET=

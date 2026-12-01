@@ -33,6 +33,7 @@ const GLOBAL_IDS = new Set([
   'kadence-blocks-global-variables-inline-css',
   'kadence_blocks_palette_css',
   'litespeed-ccss',
+  'eztoc-inline-css',
 ]);
 
 const routeOf = (link) => {

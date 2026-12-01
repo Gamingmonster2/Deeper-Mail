@@ -59,53 +59,104 @@ async function verifyTurnstile(body, env, request) {
 }
 
 async function isRateLimited(env, request, kind) {
-  if (!env.DB) return false;
   const ip = clean(request.headers.get('cf-connecting-ip') || '', 64);
   if (!ip) return false;
   const max = Number(env.RATE_LIMIT_MAX || 8);
   const minutes = Number(env.RATE_LIMIT_WINDOW_MIN || 10);
-  try {
-    const row = await env.DB.prepare(
-      "SELECT COUNT(*) AS n FROM messages WHERE ip = ? AND kind = ? AND created_at > datetime('now', ?)"
-    ).bind(ip, kind, `-${minutes} minutes`).first();
-    return Number(row?.n || 0) >= max;
-  } catch {
-    return false;
+  // D1 first, KV fallback (the account-wide D1 free-tier write limit can be exhausted).
+  if (env.DB) {
+    try {
+      const row = await env.DB.prepare(
+        "SELECT COUNT(*) AS n FROM messages WHERE ip = ? AND kind = ? AND created_at > datetime('now', ?)"
+      ).bind(ip, kind, `-${minutes} minutes`).first();
+      return Number(row?.n || 0) >= max;
+    } catch { /* fall through to KV */ }
   }
+  if (env.KV) {
+    try {
+      const key = `rl:${ip}:${kind}`;
+      const val = await env.KV.get(key);
+      return Number(val || 0) >= max;
+    } catch { return false; }
+  }
+  return false;
 }
 
 async function storeMessage({ env, request, kind, body, data }) {
-  if (!env.DB) return { stored: false, reason: 'DB binding is not configured.' };
   const id = siteId(body, env);
   const name = siteName(body, env);
-  try {
-    const result = await env.DB.prepare(
-      `INSERT INTO messages (site_id, site_name, kind, name, email, message, page, ip, user_agent)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
-    ).bind(
-      id,
-      name,
-      kind,
-      data.name || '',
-      data.email || '',
-      data.message,
-      clean(body.page || body.referer || request.headers.get('referer') || '', 300),
-      clean(request.headers.get('cf-connecting-ip') || '', 64),
-      clean(request.headers.get('user-agent') || '', 300),
-    ).run();
-    return { stored: true, id: result?.meta?.last_row_id || null };
-  } catch (error) {
-    return { stored: false, reason: String(error?.message || error) };
+  const page = clean(body.page || body.referer || request.headers.get('referer') || '', 300);
+  const ip = clean(request.headers.get('cf-connecting-ip') || '', 64);
+  const ua = clean(request.headers.get('user-agent') || '', 300);
+  let backend = 'none';
+  let error = '';
+
+  // 1) D1 (primary, nice for later queries)
+  if (env.DB) {
+    try {
+      const result = await env.DB.prepare(
+        `INSERT INTO messages (site_id, site_name, kind, name, email, message, page, ip, user_agent)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      ).bind(id, name, kind, data.name || '', data.email || '', data.message, page, ip, ua).run();
+      backend = 'd1';
+      // refresh KV rate-limit counter only (writes may be quota-limited, reads are fine)
+      if (env.KV) bumpRateLimit(env, ip, kind);
+      return { stored: true, backend, id: result?.meta?.last_row_id || null };
+    } catch (e) {
+      error = String(e?.message || e);
+      console.error('D1 insert failed, falling back to KV:', error);
+    }
   }
+
+  // 2) KV fallback (separate quota, works even when the D1 account limit is exhausted)
+  if (env.KV) {
+    try {
+      const key = `msg:${id}:${Date.now()}:${Math.random().toString(36).slice(2, 8)}`;
+      await env.KV.put(key, JSON.stringify({
+        site_id: id, site_name: name, kind,
+        name: data.name || '', email: data.email || '', message: data.message,
+        page, ip, ua, created_at: new Date().toISOString(), telegram_sent: 0,
+      }));
+      backend = 'kv';
+      await bumpRateLimit(env, ip, kind);
+      return { stored: true, backend, id: key };
+    } catch (e) {
+      error = String(e?.message || e);
+    }
+  }
+
+  return { stored: false, backend, reason: error };
 }
 
-async function markTelegram(env, id, result) {
-  if (!env.DB || !id) return;
+async function bumpRateLimit(env, ip, kind) {
+  if (!env.KV || !ip) return;
+  const minutes = Number(env.RATE_LIMIT_WINDOW_MIN || 10);
   try {
-    await env.DB.prepare(
-      'UPDATE messages SET telegram_sent = ?, telegram_error = ? WHERE id = ?'
-    ).bind(result.ok ? 1 : 0, result.ok ? null : clean(result.error, 500), id).run();
-  } catch { /* keep the original message even if the status update fails */ }
+    const key = `rl:${ip}:${kind}`;
+    const val = Number(await env.KV.get(key)) || 0;
+    await env.KV.put(key, String(val + 1), { expirationTtl: minutes * 60 });
+  } catch { /* best effort */ }
+}
+
+async function markTelegram(env, stored, result) {
+  if (!stored?.id) return;
+  if (stored.backend === 'd1' && env.DB) {
+    try {
+      await env.DB.prepare(
+        'UPDATE messages SET telegram_sent = ?, telegram_error = ? WHERE id = ?'
+      ).bind(result.ok ? 1 : 0, result.ok ? null : clean(result.error, 500), stored.id).run();
+    } catch { /* keep the original message even if the status update fails */ }
+  } else if (stored.backend === 'kv' && env.KV && typeof stored.id === 'string' && stored.id.startsWith('msg:')) {
+    try {
+      const raw = await env.KV.get(stored.id);
+      if (raw) {
+        const obj = JSON.parse(raw);
+        obj.telegram_sent = result.ok ? 1 : 0;
+        if (!result.ok) obj.telegram_error = clean(result.error, 500);
+        await env.KV.put(stored.id, JSON.stringify(obj));
+      }
+    } catch { /* best effort */ }
+  }
 }
 
 export async function handleMessageRequest({ request, env, ctx, kind }) {
@@ -130,16 +181,17 @@ export async function handleMessageRequest({ request, env, ctx, kind }) {
   const stored = await storeMessage({ env, request, kind, body, data: result });
   if (!stored.stored) console.error('Inbox storage failed:', stored.reason);
   const telegramPossible = Boolean(env.TELEGRAM_BOT_TOKEN && (env.TELEGRAM_CHAT_ID || env.SITE_CHAT_IDS));
+  const debug = stored.stored ? undefined : (env.DEBUG_INSERTS ? { insertError: stored.reason } : undefined);
 
   if (!stored.stored && !telegramPossible) {
     return json({ error: 'The message could not be saved right now. Please try again later.' }, 503);
   }
 
   const send = sendToTelegram({ kind, body, env, request })
-    .then(async notify => { await markTelegram(env, stored.id, notify); return notify; })
+    .then(async notify => { await markTelegram(env, stored, notify); return notify; })
     .catch(async error => {
       const notify = { ok: false, error: String(error) };
-      await markTelegram(env, stored.id, notify);
+      await markTelegram(env, stored, notify);
       return notify;
     });
 
@@ -149,6 +201,7 @@ export async function handleMessageRequest({ request, env, ctx, kind }) {
   return json({
     ok: true,
     stored: stored.stored,
+    ...(debug || {}),
     message: kind === 'comment'
       ? 'Your comment was received. Thank you!'
       : kind === 'feedback'

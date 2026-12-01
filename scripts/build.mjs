@@ -173,10 +173,17 @@ function seoFor(route, fallbackTitle, fallbackDescription, { improved = false, t
 
 function sanitizeToolContent(html = '') {
   if (!/<!doctype html|<html[\s>]/i.test(html)) return html;
+  // Fix broken CDN urls from the original embeds (old lucide version 404s now).
+  html = html.replace(/https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/lucide\/0\.260\.0\/umd\/lucide\.min\.js/g, 'https://cdn.jsdelivr.net/npm/lucide@0.462.0/dist/umd/lucide.min.js');
   const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
   let inner = bodyMatch ? bodyMatch[1] : html;
   const styles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(m => m[1]);
-  const inlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(s => s.trim());
+  const allInlineScripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(s => s.trim());
+  const tailwindConfigs = allInlineScripts.filter(s => /tailwind\.config/.test(s));
+  const inlineScripts = allInlineScripts.filter(s => !/tailwind\.config/.test(s));
+  const externalScripts = [...html.matchAll(/<script[^>]+src=["']([^"']+)["'][^>]*>\s*<\/script>/gi)]
+    .map(m => m[0])
+    .filter(tag => !/cdn\.tailwindcss\.com/.test(tag));
   const fontLinks = [...html.matchAll(/<link[^>]+href=["'](https:\/\/fonts\.googleapis\.com[^"']+)["'][^>]*>/gi)].map(m => `<link rel="stylesheet" href="${m[1]}">`);
   const usesTailwind = /cdn\.tailwindcss\.com/.test(html);
 
@@ -201,10 +208,49 @@ function sanitizeToolContent(html = '') {
   ).join('\n');
 
   const tailwind = usesTailwind
-    ? `<script>window.tailwind=window.tailwind||{};window.tailwind.config={corePlugins:{preflight:false}};</script><script src="https://cdn.tailwindcss.com"></script>`
+    ? `<script>window.tailwind=window.tailwind||{};</script>${tailwindConfigs.map(cfg => `<script>${cfg}
+window.tailwind.config=Object.assign({corePlugins:{preflight:false}},window.tailwind.config||{});</script>`).join('')}<script src="https://cdn.tailwindcss.com"></script>`
     : '';
+  const externals = externalScripts.join('\n');
   const scripts = inlineScripts.map(s => `<script>${s}</script>`).join('\n');
-  return `${fontLinks.join('')}<style>${scopedStyles}</style><div class="tool-embed">${inner}</div>${tailwind}${scripts}`;
+  return `${fontLinks.join('')}<style>${scopedStyles}</style><div class="tool-embed">${inner}</div>${tailwind}${externals}${scripts}`;
+}
+
+function addTableOfContents(contentHtml) {
+  const used = new Set();
+  const headings = [];
+  const withIds = contentHtml.replace(/<h([23])([^>]*)>([\s\S]*?)<\/h\1>/gi, (m, level, attrs, inner) => {
+    if (/\bid=/.test(attrs)) return m;
+    const text = decodeEntities(stripHtml(inner));
+    if (!text) return m;
+    let base = text.replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '_') || 'section';
+    let id = base, n = 1;
+    while (used.has(id)) id = `${base}_${++n}`;
+    used.add(id);
+    headings.push({ level: Number(level), id, text });
+    return `<h${level}${attrs} id="${id}">${inner}</h${level}>`;
+  });
+  if (headings.length < 2) return withIds;
+
+  let list = '<ul class="ez-toc-list ez-toc-list-level-1">';
+  let currentLevel = 2;
+  let n = 0;
+  for (const h of headings) {
+    n++;
+    if (h.level === 3 && currentLevel === 2) { list += '<ul class="ez-toc-list-level-3">'; currentLevel = 3; }
+    else if (h.level === 2 && currentLevel === 3) { list += '</ul>'; currentLevel = 2; }
+    list += `<li class="ez-toc-page-1 ez-toc-heading-level-${h.level}"><a class="ez-toc-link ez-toc-heading-${n}" href="#${h.id}">${esc(h.text)}</a></li>`;
+  }
+  if (currentLevel === 3) list += '</ul>';
+  list += '</ul>';
+
+  const toc = `<div id="ez-toc-container" class="ez-toc-v2_0_91 counter-hierarchy ez-toc-counter ez-toc-transparent ez-toc-container-direction"><div class="ez-toc-title-container"><p class="ez-toc-title">Table of Contents</p><span class="ez-toc-title-toggle"><a href="#" class="ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle" role="button" aria-label="Toggle Table of Content"><span class="ez-toc-js-icon-con"><span class="ez-toc-icon-toggle-span">▼</span></span></a></span></div><nav>${list}</nav></div>`;
+  const m = withIds.match(/<\/p>|<\/figure>|<\/h[23]>/i);
+  if (m) {
+    const at = m.index + m[0].length;
+    return withIds.slice(0, at) + toc + withIds.slice(at);
+  }
+  return toc + withIds;
 }
 
 function transformKbForm(content, kind) {
@@ -292,7 +338,10 @@ const extraCss = `
 .muted{color:#496089}
 .saved-item h3{margin:.4rem 0;font-size:1.05rem}
 #account-box .notice{background:#eff4f9;padding:.75rem;border-radius:8px}
-#g_id_onload{display:none}
+#credential_picker_container{position:fixed;top:96px;left:16px;z-index:99999}
+#credential_picker_container iframe{max-width:min(400px,calc(100vw - 32px));box-shadow:0 12px 40px rgba(25,35,49,.22);border-radius:16px}
+#ez-toc-container.ez-toc-collapse nav{display:none}
+#ez-toc-container a.ez-toc-toggle{cursor:pointer;color:#496089;font-size:12px;text-decoration:none}
 html.drawer-open{overflow:hidden}
 .popup-drawer.is-open{display:block;left:0;right:0}
 .popup-drawer.is-open .drawer-overlay{opacity:1}
@@ -325,7 +374,7 @@ function kadenceHeader(activeRoute = '') {
   <div id="main-header" class="site-header-wrap"><div class="site-header-inner-wrap"><div class="site-header-upper-wrap"><div class="site-header-upper-inner-wrap">
     <div class="site-top-header-wrap site-header-row-container site-header-focus-item site-header-row-layout-standard"><div class="site-header-row-container-inner"><div class="site-container"><div class="site-top-header-inner-wrap site-header-row site-header-row-has-sides site-header-row-no-center">
       <div class="site-header-top-section-left site-header-section site-header-section-left"></div>
-      <div class="site-header-top-section-right site-header-section site-header-section-right"><div class="site-header-item site-header-focus-item"><div class="header-html inner-link-style-normal"><div class="header-html-inner"><p><a href="/tools/">Free email tools</a> &middot; <a href="/blog/">Email marketing guides</a></p></div></div></div><div class="site-header-item site-header-focus-item"><div id="auth-area" class="auth-area"><div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline" data-text="signin_with" data-size="medium"></div></div></div></div>
+      <div class="site-header-top-section-right site-header-section site-header-section-right"><div class="site-header-item site-header-focus-item"><div class="header-html inner-link-style-normal"><div class="header-html-inner"><p><a href="/tools/">Free email tools</a> &middot; <a href="/blog/">Email marketing guides</a></p></div></div></div><div class="site-header-item site-header-focus-item"><div id="auth-area" class="auth-area"><span id="auth-button-holder"><div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline" data-text="signin_with" data-size="medium"></div></span><span id="auth-user"></span></div></div></div>
     </div></div></div></div>
     <div class="site-main-header-wrap site-header-row-container site-header-focus-item site-header-row-layout-contained"><div class="site-header-row-container-inner"><div class="site-container"><div class="site-main-header-inner-wrap site-header-row site-header-row-has-sides site-header-row-center-column">
       <div class="site-header-main-section-left site-header-section site-header-section-left">
@@ -340,7 +389,7 @@ function kadenceHeader(activeRoute = '') {
     <div class="site-header-main-section-left site-header-section site-header-section-left"><div class="site-header-item site-header-focus-item"><div class="site-branding mobile-site-branding site-brand-logo-only"><a class="brand has-logo-image" href="/" rel="home"><img src="${site.logo}" width="500" height="500" class="custom-logo" alt="Deeper Mail" decoding="async"></a></div></div></div>
     <div class="site-header-main-section-right site-header-section site-header-section-right"><div class="site-header-item site-header-focus-item"><div class="mobile-toggle-open-container"><button id="mobile-toggle" class="menu-toggle-open drawer-toggle menu-toggle-style-default" aria-label="Open menu" data-toggle-target="#mobile-drawer" aria-expanded="false"><span class="menu-toggle-icon"><span class="kadence-svg-iconset"><svg aria-hidden="true" class="kadence-svg-icon kadence-menu-svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24"><path d="M3 13h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1zM3 7h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1zM3 19h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1z"></path></svg></span></span></button></div></div></div>
   </div></div></div></div></div></div></div></div></header>
-  <div id="mobile-drawer" class="popup-drawer popup-drawer-layout-sidepanel popup-drawer-animation-fade popup-drawer-side-right" role="dialog" aria-modal="true" aria-label="Menu"><div class="drawer-overlay" data-drawer-target-string="#mobile-drawer"></div><div class="drawer-inner"><div class="drawer-header"><button class="menu-toggle-close drawer-toggle" aria-label="Close menu" data-toggle-target="#mobile-drawer"><span class="toggle-close-bar"></span><span class="toggle-close-bar"></span></button></div><div class="drawer-content mobile-drawer-content content-align-left content-valign-top"><div class="site-header-item site-header-focus-item"><nav id="mobile-site-navigation" class="mobile-navigation drawer-navigation" role="navigation" aria-label="Primary Mobile"><div class="mobile-menu-container drawer-menu-container"><ul id="mobile-menu" class="menu">${mobile.map(([h, l]) => navLink(h, l)).join('')}</ul></div></nav></div><div class="site-header-item site-header-focus-item"><div id="auth-area-mobile" class="auth-area auth-area-mobile"><div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline" data-text="signin_with" data-size="medium"></div></div></div></div></div></div>
+  <div id="mobile-drawer" class="popup-drawer popup-drawer-layout-sidepanel popup-drawer-animation-fade popup-drawer-side-right" role="dialog" aria-modal="true" aria-label="Menu"><div class="drawer-overlay" data-drawer-target-string="#mobile-drawer"></div><div class="drawer-inner"><div class="drawer-header"><button class="menu-toggle-close drawer-toggle" aria-label="Close menu" data-toggle-target="#mobile-drawer"><span class="toggle-close-bar"></span><span class="toggle-close-bar"></span></button></div><div class="drawer-content mobile-drawer-content content-align-left content-valign-top"><div class="site-header-item site-header-focus-item"><nav id="mobile-site-navigation" class="mobile-navigation drawer-navigation" role="navigation" aria-label="Primary Mobile"><div class="mobile-menu-container drawer-menu-container"><ul id="mobile-menu" class="menu">${mobile.map(([h, l]) => navLink(h, l)).join('')}</ul></div></nav></div><div class="site-header-item site-header-focus-item"><div id="auth-area-mobile" class="auth-area auth-area-mobile"><span id="auth-button-holder-mobile"><div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline" data-text="signin_with" data-size="medium"></div></span><span id="auth-user-mobile"></span></div></div></div></div></div></div>
   <div id="search-drawer" class="popup-drawer popup-drawer-layout-fullwidth" role="dialog" aria-modal="true" aria-label="Search"><div class="drawer-overlay" data-drawer-target-string="#search-drawer"></div><div class="drawer-inner"><div class="drawer-header"><button class="search-toggle-close drawer-toggle" aria-label="Close search" data-toggle-target="#search-drawer"><span class="toggle-close-bar"></span><span class="toggle-close-bar"></span></button></div><div class="drawer-content"><form role="search" method="get" class="search-form" action="/search/"><label><span class="screen-reader-text">Search for:</span><input type="search" class="search-field" placeholder="Search …" value="" name="q" /></label><input type="submit" class="search-submit" value="Search" /></form></div></div></div>`;
 }
 
@@ -426,6 +475,16 @@ document.addEventListener('click', function (e) {
       toggle.setAttribute('aria-expanded', 'false');
     }
   }
+  const tocToggle = e.target.closest && e.target.closest('.ez-toc-toggle');
+  if (tocToggle) {
+    e.preventDefault();
+    const container = document.getElementById('ez-toc-container');
+    if (container) {
+      container.classList.toggle('ez-toc-collapse');
+      const icon = tocToggle.querySelector('.ez-toc-icon-toggle-span');
+      if (icon) icon.textContent = container.classList.contains('ez-toc-collapse') ? '▶' : '▼';
+    }
+  }
   if (e.target.classList.contains('drawer-overlay')) {
     document.querySelectorAll('.popup-drawer.is-open').forEach(d => d.classList.remove('is-open'));
     document.documentElement.classList.remove('drawer-open');
@@ -441,18 +500,34 @@ document.addEventListener('keydown', function (e) {
 
 const authJs = `
 (function () {
-  var state = { signedIn: false, user: null, clientId: '' };
+  var state = { signedIn: false, user: null, clientId: '', gisReady: false, prompted: false };
   function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function signInButtons() { return document.querySelectorAll('.g_id_signin'); }
   function refreshUi() {
     var userHtml = state.user
       ? '<a class="auth-user" href="/account/">' + (state.user.picture ? '<img src="' + esc(state.user.picture) + '" alt="" referrerpolicy="no-referrer">' : '') + '<span>' + esc(state.user.name || 'My Account') + '</span></a>'
       : '';
-    var area = document.getElementById('auth-area');
-    if (area) area.innerHTML = userHtml;
-    var areaM = document.getElementById('auth-area-mobile');
-    if (areaM) areaM.innerHTML = userHtml;
+    var userSlot = document.getElementById('auth-user');
+    if (userSlot) userSlot.innerHTML = userHtml;
+    var userSlotM = document.getElementById('auth-user-mobile');
+    if (userSlotM) userSlotM.innerHTML = userHtml;
     signInButtons().forEach(function (b) { b.style.display = (!state.user && state.clientId) ? 'block' : 'none'; });
+    if (!state.user && state.clientId) renderButtons();
+  }
+  function renderButtons() {
+    if (!window.google || !window.google.accounts || !state.clientId) return;
+    signInButtons().forEach(function (el) {
+      if (el.classList.contains('rendered')) return;
+      el.classList.add('rendered');
+      el.style.display = 'block';
+      try {
+        window.google.accounts.id.renderButton(el, {
+          type: 'standard', shape: 'rectangular', theme: 'outline', text: 'signin_with',
+          size: el.classList.contains('account-signin') ? 'large' : 'medium', logo_alignment: 'left',
+          width: el.dataset.width ? Number(el.dataset.width) : 230,
+        });
+      } catch (e) { /* ignore */ }
+    });
   }
   window.__onGoogleSignIn = function (resp) {
     if (!resp || !resp.credential) return;
@@ -464,10 +539,14 @@ const authJs = `
       })
       .catch(function () { window.alert('Network error during sign-in.'); });
   };
+  function showOneTap() {
+    if (!state.gisReady || state.prompted || state.signedIn) return;
+    state.prompted = true;
+    try { window.google.accounts.id.prompt(); } catch (e) { /* ignore */ }
+  }
   function toggleBookmark(btn) {
     if (!state.signedIn) {
-      var g = document.querySelector('#auth-area .g_id_signin, #auth-area-mobile .g_id_signin');
-      if (g) g.scrollIntoView({ block: 'center' });
+      showOneTap();
       window.alert('Sign in with Google to save articles.');
       return;
     }
@@ -496,7 +575,7 @@ const authJs = `
       state.signedIn = !!d.signedIn;
       state.user = d.user;
       if (!d.signedIn) {
-        box.innerHTML = '<p class="notice">Sign in with Google to save your favorite articles and get a personal account.</p><div id="account-signin-holder" class="auth-area"><div class="g_id_signin account-signin" data-type="standard" data-shape="rectangular" data-theme="outline" data-text="signin_with" data-size="large"></div></div>';
+        box.innerHTML = '<p class="notice">Sign in with Google to save your favorite articles and get a personal account.</p><div id="account-signin-holder" class="auth-area"><div class="g_id_signin account-signin" data-width="260"></div></div>';
       } else {
         var u = d.user || {};
         box.innerHTML = '<div class="account-profile">' + (u.picture ? '<img src="' + esc(u.picture) + '" alt="" referrerpolicy="no-referrer">' : '') + '<div><strong>' + esc(u.name || u.email || 'Account') + '</strong>' + (u.email ? '<div class="muted">' + esc(u.email) + '</div>' : '') + '</div></div><p><button class="button" id="signout-btn" type="button">Sign out</button></p><h2>Saved articles</h2><div id="saved-list"></div>';
@@ -511,27 +590,43 @@ const authJs = `
         });
       }
       refreshUi();
+      renderButtons();
     });
   }
   function loadConfig() {
     fetch('/api/config').then(function (r) { return r.json(); }).then(function (cfg) {
       state.clientId = cfg.googleClientId || '';
-      var onload = document.getElementById('g_id_onload');
-      if (state.clientId && onload) {
-        onload.setAttribute('data-client_id', state.clientId);
-        if (!document.getElementById('gsi-client')) {
-          var s = document.createElement('script');
-          s.src = 'https://accounts.google.com/gsi/client';
-          s.id = 'gsi-client';
-          s.async = true;
-          s.defer = true;
-          document.head.appendChild(s);
-        }
+      if (!state.clientId) { refreshUi(); return; }
+      window.onGoogleLibraryLoad = function () {
+        state.gisReady = true;
+        try {
+          window.google.accounts.id.initialize({
+            client_id: state.clientId,
+            callback: window.__onGoogleSignIn,
+            auto_select: true,
+            cancel_on_tap_outside: false,
+            context: 'signin',
+          });
+        } catch (e) { /* ignore */ }
+        renderButtons();
+        // Show the Google One Tap sign-in window after 10 seconds on the page.
+        setTimeout(function () {
+          if (!state.signedIn) showOneTap();
+        }, 10000);
+      };
+      if (!document.getElementById('gsi-client')) {
+        var s = document.createElement('script');
+        s.src = 'https://accounts.google.com/gsi/client';
+        s.id = 'gsi-client';
+        s.async = true;
+        s.defer = true;
+        document.head.appendChild(s);
       }
       fetch('/api/auth/me').then(function (r) { return r.json(); }).then(function (d) {
         state.signedIn = !!d.signedIn;
         state.user = d.user;
         refreshUi();
+        renderButtons();
       });
     });
   }
@@ -584,7 +679,6 @@ function layout({ meta, body, bodyClass = 'wp-singular', activeRoute = '', route
   ${extraHead}
 </head>
 <body class="${esc(effectiveBodyClass)}">
-<div id="g_id_onload" data-callback="__onGoogleSignIn" data-auto_prompt="false"></div>
 <div id="wrapper" class="site wp-site-blocks">
 <a class="skip-link screen-reader-text scroll-ignore" href="#main">Skip to content</a>
 ${kadenceHeader(activeRoute)}
@@ -666,6 +760,344 @@ function commentForm(title) {
 
 /* ------------------------------ Build ------------------------------ */
 
+const emailGeneratorToolJs = `
+(function () {
+  'use strict';
+  var LS_PROJECTS = 'dpm_architect_projects_v1';
+  var LS_KEY = 'dpm_llm_api_key_v1';
+  var state = { mode: 'standard', results: null };
+  var INDUSTRIES = {
+    'Technology & SaaS': ['Support', 'Sales', 'Billing', 'Partnerships', 'Careers', 'Press'],
+    'E-commerce': ['Orders', 'Returns', 'Support', 'Wholesale', 'Marketing', 'Careers'],
+    'Healthcare': ['Appointments', 'Billing', 'Records', 'Support', 'Careers'],
+    'Real Estate': ['Listings', 'Mortgage', 'Rentals', 'Support', 'Careers'],
+    'Education': ['Admissions', 'Faculty', 'Support', 'Alumni', 'Careers'],
+    'Finance': ['Accounts', 'Loans', 'Support', 'Compliance', 'Careers'],
+    'Agency & Consulting': ['New Business', 'Accounts', 'Support', 'Billing', 'Careers'],
+    'Non-Profit': ['Donations', 'Volunteers', 'Programs', 'Support', 'Press'],
+    'Hospitality': ['Reservations', 'Events', 'Support', 'Careers'],
+    'Legal': ['Intake', 'Billing', 'Support', 'Careers'],
+  };
+  var DEFAULT_DEPTS = ['Contact', 'Support', 'Sales', 'Marketing', 'Careers'];
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function showToast(msg, isError) {
+    var box = $('toast-container');
+    if (!box) return;
+    var el = document.createElement('div');
+    el.className = 'mb-2 px-4 py-2.5 rounded-lg shadow-lg text-sm font-semibold text-white ' + (isError ? 'bg-red-500' : 'bg-slate-800');
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(function () { el.style.opacity = '0'; el.style.transition = 'opacity .4s'; }, 2600);
+    setTimeout(function () { el.remove(); }, 3200);
+  }
+  function refreshIcons() { if (window.lucide) { try { lucide.createIcons(); } catch (e) {} } }
+
+  window.switchView = function (view) {
+    ['view-workspace', 'view-projects', 'view-analytics'].forEach(function (id) {
+      var el = $(id); if (el) el.classList.add('hidden');
+    });
+    var target = $('view-' + view);
+    if (target) target.classList.remove('hidden');
+    var title = $('header-title'), sub = $('header-subtitle');
+    if (view === 'workspace') {
+      if (title) title.textContent = 'Email Name Generator';
+      if (sub) sub.textContent = 'Build a complete email architecture for your brand';
+    } else if (view === 'projects') {
+      if (title) title.textContent = 'Project Repository';
+      if (sub) sub.textContent = 'Your saved email architectures';
+      window.loadProjects();
+    } else {
+      if (title) title.textContent = 'Analytics';
+      if (sub) sub.textContent = 'Usage overview';
+      window.drawCharts();
+    }
+  };
+  window.setMode = function (m) {
+    state.mode = m;
+    ['modeStandard', 'modeAI'].forEach(function (id) {
+      var b = $(id);
+      if (!b) return;
+      if (id === (m === 'ai' ? 'modeAI' : 'modeStandard')) {
+        b.classList.add('bg-brand-600', 'text-white');
+        b.classList.remove('bg-white', 'text-slate-700');
+      } else {
+        b.classList.remove('bg-brand-600', 'text-white');
+        b.classList.add('bg-white', 'text-slate-700');
+      }
+    });
+    showToast(m === 'ai' ? 'LLM Engine selected. Add an API key in Engine Config (optional).' : 'Standard heuristic engine selected.');
+  };
+  window.toggleApiModal = function () {
+    var m = $('apiModal');
+    if (!m) return;
+    var open = m.classList.contains('hidden');
+    m.classList.toggle('hidden', !open);
+    m.classList.toggle('flex', open);
+    requestAnimationFrame(function () { m.style.opacity = open ? '1' : '0'; });
+    if (open) {
+      var saved = localStorage.getItem(LS_KEY);
+      if (saved && $('apiKeyInput')) $('apiKeyInput').value = saved;
+    }
+  };
+  window.clearForm = function () {
+    ['brandName', 'teamMembers'].forEach(function (id) { var el = $(id); if (el) el.value = ''; });
+    ['industry', 'domainExt', 'nameFormat'].forEach(function (id) { var el = $(id); if (el) el.selectedIndex = 0; });
+    showToast('Form cleared.');
+  };
+  window.saveApiKey = function () {
+    var v = ($('apiKeyInput') || {}).value;
+    if (v && v.trim()) localStorage.setItem(LS_KEY, v.trim());
+    else localStorage.removeItem(LS_KEY);
+    showToast(v && v.trim() ? 'API key saved locally in your browser.' : 'API key removed.');
+    window.toggleApiModal();
+  };
+  window.clearApiKey = function () {
+    localStorage.removeItem(LS_KEY);
+    var el = $('apiKeyInput'); if (el) el.value = '';
+    showToast('API key deleted.');
+  };
+
+  function slugify(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); }
+
+  function formatEmail(format, name, domain) {
+    var parts = String(name || '').toLowerCase().split(/\\s+/).filter(Boolean);
+    var first = parts[0] || 'user';
+    var last = parts.length > 1 ? parts[parts.length - 1] : '';
+    if (format === 'first@domain') return first + '@' + domain.replace(/^@?/, '');
+    if (format === 'first@') return first + '@' + domain;
+    if (format === 'firstlast@') return first + last + '@' + domain;
+    if (format === 'f.last@') return first.charAt(0) + '.' + last + '@' + domain;
+    return (last ? first + '.' + last : first) + '@' + domain;
+  }
+
+  function generate() {
+    var brand = ($('brandName') || {}).value || '';
+    var industry = ($('industry') || {}).value || 'Technology & SaaS';
+    var domainExt = ($('domainExt') || {}).value || '.com';
+    var format = ($('nameFormat') || {}).value || 'first.last@';
+    var membersRaw = ($('teamMembers') || {}).value || '';
+    var depts = INDUSTRIES[industry] || DEFAULT_DEPTS;
+    var base = (slugify(brand) || 'mybrand') + domainExt;
+    var members = membersRaw.split(/[\\n,]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!members.length) members = [brand + ' Team', 'Sales', 'Support', 'Marketing'];
+    var categories = depts.map(function (d) {
+      return {
+        name: d,
+        list: members.map(function (m, mi) {
+          var role = mi === 0 ? d + ' (Main)' : d;
+          return { email: formatEmail(format, m, base), role: role };
+        }),
+      };
+    });
+    return { brand: brand, categories: categories };
+  }
+
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return Promise.resolve();
+  }
+
+  window.copyEmail = function (addr) {
+    copyText(addr).then(function () { showToast('Copied: ' + addr); });
+  };
+
+  window.handleGenerate = function () {
+    var brand = ($('brandName') || {}).value;
+    if (!brand || !brand.trim()) { showToast('Please enter a brand name first.', true); return; }
+    var loading = $('loadingState'), area = $('resultsArea'), empty = $('emptyState');
+    if (loading) { loading.classList.remove('hidden'); loading.classList.add('flex'); }
+    if (area) area.classList.add('hidden');
+    if (empty) empty.classList.add('hidden');
+    var texts = [
+      ['Synthesizing structure…', 'Applying industry heuristics'],
+      ['Mapping departments…', 'Generating email addresses'],
+      ['Optimizing deliverability…', 'Finalizing architecture'],
+    ];
+    var ti = 0;
+    var tick = setInterval(function () {
+      ti++;
+      if (ti < texts.length) {
+        var l1 = $('loadingText1'), l2 = $('loadingText2');
+        if (l1) l1.textContent = texts[ti][0];
+        if (l2) l2.textContent = texts[ti][1];
+      }
+    }, 450);
+    setTimeout(function () {
+      clearInterval(tick);
+      if (loading) { loading.classList.add('hidden'); loading.classList.remove('flex'); }
+      var out = generate();
+      state.results = out;
+      window.renderResults(out);
+      if (area) area.classList.remove('hidden');
+      var total = out.categories.reduce(function (n, c) { return n + c.list.length; }, 0);
+      showToast('Architecture generated: ' + total + ' addresses across ' + out.categories.length + ' departments.');
+      refreshIcons();
+    }, 1500);
+  };
+
+  window.renderResults = function (out) {
+    var total = 0;
+    var container = $('categoriesContainer');
+    if (container) {
+      container.innerHTML = out.categories.map(function (cat) {
+        total += cat.list.length;
+        return '<div class="glass-panel rounded-2xl border border-slate-200 overflow-hidden">' +
+          '<div class="px-5 py-3 bg-slate-50 border-b border-slate-100 flex items-center gap-2">' +
+          '<i data-lucide="folder" class="w-4 h-4 text-brand-600"></i>' +
+          '<h3 class="font-bold text-slate-800 text-sm">' + esc(cat.name) + '</h3>' +
+          '<span class="ml-auto text-xs font-semibold text-slate-400">' + cat.list.length + '</span></div>' +
+          '<ul class="divide-y divide-slate-100">' + cat.list.map(function (item) {
+            return '<li class="flex items-center justify-between gap-3 px-4 py-2.5">' +
+              '<div class="min-w-0"><p class="text-sm font-semibold text-slate-800 truncate">' + esc(item.email) + '</p>' +
+              '<p class="text-xs text-slate-400">' + esc(item.role) + '</p></div>' +
+              '<button onclick="copyEmail(\\'' + esc(item.email) + '\\')" class="flex-shrink-0 px-2.5 py-1 text-xs font-semibold bg-brand-50 text-brand-700 hover:bg-brand-100 rounded-md">Copy</button></li>';
+          }).join('') + '</ul></div>';
+      }).join('');
+    }
+    var st = $('stat-total'), sc = $('stat-categories');
+    if (st) st.textContent = String(total);
+    if (sc) sc.textContent = String(out.categories.length);
+    refreshIcons();
+  };
+
+  window.loadProjects = function () {
+    var body = $('projectsTableBody'), empty = $('noProjectsEmpty');
+    var projects = [];
+    try { projects = JSON.parse(localStorage.getItem(LS_PROJECTS) || '[]'); } catch (e) { projects = []; }
+    if (!projects.length) {
+      if (empty) empty.classList.remove('hidden');
+      if (body) body.innerHTML = '';
+      return;
+    }
+    if (empty) empty.classList.add('hidden');
+    if (body) {
+      body.innerHTML = projects.map(function (p, i) {
+        return '<tr><td class="p-4"><p class="font-semibold text-slate-800">' + esc(p.brand) + '</p><p class="text-xs text-slate-400">' + esc(p.date) + '</p></td>' +
+          '<td class="p-4 text-sm text-slate-600">' + esc(p.industry) + '</td>' +
+          '<td class="p-4 text-sm text-slate-600">' + p.count + ' addresses</td>' +
+          '<td class="p-4 text-right"><button onclick="loadProject(' + i + ')" class="text-xs font-semibold text-brand-600 hover:text-brand-700 mr-3">Load</button>' +
+          '<button onclick="deleteProject(' + i + ')" class="text-xs font-semibold text-red-500 hover:text-red-600">Delete</button></td></tr>';
+      }).join('');
+    }
+  };
+
+  window.saveProject = function () {
+    if (!state.results || !state.results.categories) { showToast('Generate an architecture first.', true); return; }
+    var projects = [];
+    try { projects = JSON.parse(localStorage.getItem(LS_PROJECTS) || '[]'); } catch (e) { projects = []; }
+    var total = state.results.categories.reduce(function (n, c) { return n + c.list.length; }, 0);
+    projects.unshift({
+      brand: state.results.brand,
+      industry: (($('industry') || {}).value) || '',
+      count: total,
+      date: new Date().toLocaleString(),
+      emails: state.results.categories,
+    });
+    localStorage.setItem(LS_PROJECTS, JSON.stringify(projects.slice(0, 20)));
+    showToast('Project saved to the repository.');
+    window.updateStorageIndicator();
+  };
+  window.loadProject = function (i) {
+    var projects = [];
+    try { projects = JSON.parse(localStorage.getItem(LS_PROJECTS) || '[]'); } catch (e) { projects = []; }
+    var p = projects[i];
+    if (!p) return;
+    state.results = { brand: p.brand, categories: p.emails || [] };
+    window.renderResults(state.results);
+    window.switchView('workspace');
+    var area = $('resultsArea'), empty = $('emptyState');
+    if (area) area.classList.remove('hidden');
+    if (empty) empty.classList.add('hidden');
+    showToast('Project loaded: ' + p.brand);
+  };
+  window.deleteProject = function (i) {
+    var projects = [];
+    try { projects = JSON.parse(localStorage.getItem(LS_PROJECTS) || '[]'); } catch (e) { projects = []; }
+    projects.splice(i, 1);
+    localStorage.setItem(LS_PROJECTS, JSON.stringify(projects));
+    window.loadProjects();
+    window.updateStorageIndicator();
+    showToast('Project deleted.');
+  };
+  window.clearAllProjects = function () {
+    if (!window.confirm('Delete all saved projects?')) return;
+    localStorage.removeItem(LS_PROJECTS);
+    window.loadProjects();
+    window.updateStorageIndicator();
+    showToast('All projects deleted.');
+  };
+  window.downloadCSV = function () {
+    if (!state.results || !state.results.categories) { showToast('Generate an architecture first.', true); return; }
+    var rows = ['email,category,role'];
+    state.results.categories.forEach(function (c) {
+      c.list.forEach(function (item) {
+        rows.push([item.email, c.name, item.role].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(','));
+      });
+    });
+    var blob = new Blob([rows.join('\\n')], { type: 'text/csv' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = (slugify(state.results.brand) || 'email-architecture') + '.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('CSV downloaded.');
+  };
+
+  window.updateStorageIndicator = function () {
+    var el = $('storage-indicator');
+    if (!el) return;
+    var n = 0;
+    try { n = JSON.parse(localStorage.getItem(LS_PROJECTS) || '[]').length; } catch (e) {}
+    el.textContent = n ? n + ' saved project' + (n > 1 ? 's' : '') : 'Local storage ready';
+  };
+
+  window.drawCharts = function () {
+    var dist = $('distributionChart'), hist = $('historyChart'), noData = $('noDataChart');
+    if (state.results && state.results.categories) {
+      if (noData) noData.classList.add('hidden');
+      if (window.Chart && dist && !dist.dataset.rendered) {
+        dist.dataset.rendered = '1';
+        new Chart(dist, {
+          type: 'bar',
+          data: {
+            labels: state.results.categories.map(function (c) { return c.name; }),
+            datasets: [{ label: 'Addresses', data: state.results.categories.map(function (c) { return c.list.length; }), backgroundColor: '#3b82f6', borderRadius: 8 }],
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } },
+        });
+      }
+    } else if (noData) {
+      noData.classList.remove('hidden');
+    }
+    if (window.Chart && hist && !hist.dataset.rendered) {
+      hist.dataset.rendered = '1';
+      var projects = [];
+      try { projects = JSON.parse(localStorage.getItem(LS_PROJECTS) || '[]'); } catch (e) { projects = []; }
+      var recent = projects.slice(0, 7).reverse();
+      new Chart(hist, {
+        type: 'line',
+        data: {
+          labels: recent.map(function (p) { return p.brand; }),
+          datasets: [{ label: 'Addresses', data: recent.map(function (p) { return p.count; }), borderColor: '#2563eb', tension: 0.35, fill: false }],
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } },
+      });
+    }
+  };
+
+  window.updateStorageIndicator();
+  refreshIcons();
+})();
+`;
+
 cleanDist();
 copyPublic();
 
@@ -734,6 +1166,12 @@ for (const post of posts) {
   const desc = excerptFor(post, 170);
   const avatar = author ? authorAvatar[author.id] : null;
   let contentHtml = sanitizeToolContent(rewriteContent(post.content?.rendered || ''));
+  const toolIdx = contentHtml.indexOf('<div class="tool-embed">');
+  if (toolIdx > -1) {
+    contentHtml = addTableOfContents(contentHtml.slice(0, toolIdx)) + contentHtml.slice(toolIdx);
+  } else {
+    contentHtml = addTableOfContents(contentHtml);
+  }
   const contentHasImg = /<img[^>]+src=/.test(contentHtml);
   const img = postImage(post);
   const meta = seoFor(route, plainTitle, desc, { improved: improvedSlugs.has(post.slug), type: 'article' });
@@ -780,6 +1218,7 @@ for (const page of pages) {
   if (page.slug === 'contact') content = transformKbForm(content, 'contact');
   if (page.slug === 'faq') content = transformKbForm(content, 'feedback');
   content = sanitizeToolContent(content);
+  if (page.slug === 'email-name-generator') content += `<script>${emailGeneratorToolJs}</script>`;
   const desc = excerptFor(page, 170);
   const meta = seoFor(route, plainTitle, desc, { improved: improvedSlugs.has(page.slug) });
   const isKadence = /kb-row-layout-wrap|wp-block-kadence/.test(content);
