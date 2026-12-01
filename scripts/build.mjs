@@ -29,6 +29,15 @@ function mediaUrl(id) {
   return rewriteContent(m.source_url);
 }
 
+function firstContentImage(html='') {
+  const m = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+  return m ? rewriteContent(m[1]) : null;
+}
+
+function postImage(post) {
+  return mediaUrl(post.featured_media) || firstContentImage(post.content?.rendered || '');
+}
+
 function ensureDir(p) { fs.mkdirSync(p, { recursive: true }); }
 function cleanDist() {
   fs.rmSync(dist, { recursive: true, force: true });
@@ -143,6 +152,7 @@ function layout({ title, description = site.description, canonicalPath = '/', bo
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
   <style>${css}</style>
 </head>
 <body>
@@ -216,7 +226,7 @@ function renderPostCard(post) {
   const author = userById.get(post.author);
   const p = slugFromLink(post.link);
   const excerpt = stripHtml(post.excerpt?.rendered || post.content?.rendered || '').slice(0, 180);
-  const img = mediaUrl(post.featured_media);
+  const img = postImage(post);
   const alt = esc(stripHtml(post.title?.rendered || ''));
   return `<article class="card">
     ${img ? `<a href="${esc(p)}/"><img src="${esc(img)}" alt="${alt}" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:.75rem"></a>` : ''}
@@ -257,15 +267,17 @@ function postBody(post) {
   const cats = (post.categories||[]).map(id => catById.get(id)).filter(Boolean);
   const author = userById.get(post.author);
   const title = stripHtml(post.title?.rendered || 'Post');
-  const img = mediaUrl(post.featured_media);
+  const img = postImage(post);
   const alt = esc(title);
+  const contentHtml = rewriteContent(post.content?.rendered || '');
+  const contentHasImg = /<img[^>]+src=/.test(contentHtml);
   return `<main class="container">
     <article class="content prose">
       <div>${cats.map(c=>`<a class="badge" href="${esc(slugFromLink(c.link))}/">${esc(c.name)}</a>`).join('')}</div>
       <h1 class="post-title">${post.title?.rendered || ''}</h1>
       <div class="meta">${esc(fmtDate(post.date))}${author ? ` · By ${esc(author.name)}` : ''}</div>
-      ${img ? `<img src="${esc(img)}" alt="${alt}" style="width:100%;max-height:460px;object-fit:cover;border-radius:12px;margin:0 0 1.5rem">` : ''}
-      ${rewriteContent(post.content?.rendered || '')}
+      ${img && !contentHasImg ? `<img src="${esc(img)}" alt="${alt}" style="width:100%;max-height:460px;object-fit:cover;border-radius:12px;margin:0 0 1.5rem">` : ''}
+      ${contentHtml}
     </article>
     ${messageForm({ kind: 'comment', title: 'Leave a comment', cta: 'Send comment' }).replace('<input type="hidden" name="page" value="">', `<input type="hidden" name="page" value="${esc(title)}">`)}
   </main>`;
@@ -276,9 +288,13 @@ function pageBody(page) {
   const content = rewriteContent(page.content?.rendered || '');
   const isContact = page.slug === 'contact';
   const isFaq = page.slug === 'faq';
+  const isKadence = /kb-row-layout-wrap|wp-block-kadence/.test(content);
   let extra = '';
   if (isContact) extra = messageForm({ kind: 'contact', title: 'Send a message', cta: 'Send message' });
   if (isFaq) extra += messageForm({ kind: 'feedback', title: "Can't find an answer? Send feedback", cta: 'Send feedback' });
+  if (isKadence) {
+    return `<main class="site-main">${content}${extra ? `<div class="container">${extra}</div>` : ''}</main>`;
+  }
   return `<main class="container">
     <section class="content prose">
       <h1 class="page-title">${title}</h1>
@@ -297,10 +313,15 @@ fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitema
 // Home
 const homePage = pages.find(p => p.slug === 'home');
 const recent = [...posts].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6);
-const homeBody = `<main>
+const homeRaw = rewriteContent(homePage?.content?.rendered || '');
+const hasKadenceHome = /kb-row-layout-wrap|wp-block-kadence/.test(homeRaw);
+const homeBody = hasKadenceHome
+  ? `<main class="site-main">${homeRaw}
+  <section class="container" style="padding:2rem 0 3rem"><h2 style="font-family:'Playfair Display',Georgia,serif;color:var(--p3);margin-bottom:1rem">Latest Articles</h2><div class="grid">${recent.map(renderPostCard).join('')}</div></section>
+</main>`
+  : `<main>
   <section class="hero"><div class="container"><p class="badge">Email Marketing</p><h1>${esc(site.name)}</h1><p style="font-size:1.2rem;max-width:700px">${esc(site.description)}</p><p><a class="btn" href="/blog/">Explore Blog</a></p></div></section>
   <section class="container" style="padding:2rem 0"><h2 style="font-family:'Playfair Display',Georgia,serif;color:var(--p3)">Latest Articles</h2><div class="grid">${recent.map(renderPostCard).join('')}</div></section>
-  ${homePage ? `<section class="container"><div class="content prose">${homePage.content?.rendered || ''}</div></section>` : ''}
 </main>`;
 writeRoute('/', layout({ title: `${site.name} - Email Marketing`, canonicalPath: '/', body: homeBody }));
 
