@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Name Generator 2.0</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(to right, #eef2f3, #8e9eab);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 600px;
+      width: 100%;
+      margin: auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      padding: 40px;
+      transition: all 0.3s ease-in-out;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 30px;
+    }
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: 600;
+      color: #34495e;
+    }
+    input[type="text"], select, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border: 1px solid #bdc3c7;
+      border-radius: 8px;
+      box-sizing: border-box; /* Important for padding */
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input[type="text"]:focus, select:focus {
+      border-color: #3498db;
+      box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+      outline: none;
+    }
+    button {
+      background-color: #3498db;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      margin-top: 25px;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    .output {
+      background: #ecf0f1;
+      padding: 15px;
+      margin-top: 25px;
+      border-radius: 8px;
+      font-family: 'Courier New', Courier, monospace;
+      line-height: 1.6;
+      border: 1px solid #bdc3c7;
+    }
+    .output div {
+      padding: 2px 5px;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+    .output div:hover {
+        background-color: #dde4e7;
+    }
+    /* --- Fix for Overlapping Text --- */
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px; /* Increased gap for better spacing */
+      margin-top: 10px;
+    }
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px; /* Space between checkbox and text */
+      background: #f0f3f4;
+      padding: 8px 12px;
+      border-radius: 20px; /* Pill shape */
+      margin-top: 0; /* Override default label margin */
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+     .checkbox-group input[type="checkbox"] {
+        /* Hiding the default checkbox */
+       display: none;
+    }
+    .checkbox-group label:has(input:checked) {
+        background-color: #3498db;
+        color: white;
+    }
+    .skip {
+      text-align: right;
+      margin-top: 15px;
+    }
+    .skip a {
+      color: #007BFF;
+      cursor: pointer;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .skip a:hover {
+        text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Email Name Generator 2.0</h1>
+
+    <div id="questions-section">
+      <label>What is your primary email use?</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" value="support"> Support</label>
+        <label><input type="checkbox" value="sales"> Sales</label>
+        <label><input type="checkbox" value="marketing"> Marketing</label>
+        <label><input type="checkbox" value="team"> Team</label>
+        <label><input type="checkbox" value="contact"> Contact</label>
+        <label><input type="checkbox" value="info"> Info</label>
+        <label><input type="checkbox" value="admin"> Admin</label>
+        <label><input type="checkbox" value="hello"> Hello</label>
+      </div>
+      <div class="skip"><a id="skip-btn">Skip Questions ⏭️</a></div>
+    </div>
+
+    <div id="generator-section" style="display: none;">
+      <label for="name">Your Name or Brand</label>
+      <input type="text" id="name" placeholder="e.g., Ali, GreenBooks">
+
+      <label for="domain">Select Domain</label>
+      <select id="domain">
+        <option value="@gmail.com">@gmail.com</option>
+        <option value="@outlook.com">@outlook.com</option>
+        <option value="@yourbrand.com">@yourbrand.com</option>
+        <option value="@startup.io">@startup.io</option>
+      </select>
+
+      <button id="generate-btn">Generate Email Suggestions</button>
+
+      <div class="output" id="output">Your suggestions will appear here.</div>
+    </div>
+  </div>
+
+  <script>
+    // --- Element Selection ---
+    const questionsSection = document.getElementById('questions-section');
+    const generatorSection = document.getElementById('generator-section');
+    const skipBtn = document.getElementById('skip-btn');
+    const generateBtn = document.getElementById('generate-btn');
+    const nameInput = document.getElementById('name');
+    const domainSelect = document.getElementById('domain');
+    const outputDiv = document.getElementById('output');
+    const checkboxes = document.querySelectorAll('.checkbox-group input[type="checkbox"]');
+    
+    const selectedOptions = new Set();
+
+    // --- Event Listeners ---
+    skipBtn.addEventListener('click', () => {
+      questionsSection.style.display = 'none';
+      generatorSection.style.display = 'block';
+    });
+    
+    generateBtn.addEventListener('click', generateEmail);
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        if (cb.checked) {
+          selectedOptions.add(cb.value);
+        } else {
+          selectedOptions.delete(cb.value);
+        }
+      });
+    });
+    
+    // --- Core Function ---
+    function generateEmail() {
+      const name = nameInput.value.trim().toLowerCase().replace(/\s+/g, ''); // Clean the name
+      const domain = domainSelect.value;
+      
+      if (!name) {
+        outputDiv.innerHTML = 'Please enter a name or brand.';
+        return;
+      }
+
+      const suggestions = new Set(); // Use a Set to avoid duplicates
+
+      const prefixes = ['hello', 'contact', 'the', 'official', 'mail', 'hey'];
+      const suffixes = ['team', 'hq', 'app', 'co', 'desk', 'official'];
+      const separators = ['.', '-', '_'];
+      
+      // Generate suggestions based on selected primary uses
+      if (selectedOptions.size > 0) {
+        selectedOptions.forEach(option => {
+           separators.forEach(sep => {
+               suggestions.add(`${option}${sep}${name}${domain}`);
+               suggestions.add(`${name}${sep}${option}${domain}`);
+           });
+           suggestions.add(`${option}${name}${domain}`);
+        });
+      }
+
+      // Generate a broad list of general-purpose names
+      prefixes.forEach(p => suggestions.add(`${p}.${name}${domain}`));
+      suffixes.forEach(s => suggestions.add(`${name}.${s}${domain}`));
+      
+      // Simple variations
+      suggestions.add(`${name}${domain}`);
+      suggestions.add(`get${name}${domain}`);
+      suggestions.add(`ask${name}${domain}`);
+
+      // Name with numbers
+      const randomNum = Math.floor(Math.random() * 100);
+      suggestions.add(`${name}${randomNum}${domain}`);
+      suggestions.add(`${name}${new Date().getFullYear()}${domain}`);
+      
+      // Split name if it contains parts (e.g., GreenBooks -> green.books)
+      const nameParts = nameInput.value.trim().match(/[A-Z]?[a-z]+/g);
+      if (nameParts && nameParts.length > 1) {
+          const joinedName = nameParts.join('.').toLowerCase();
+          suggestions.add(`${joinedName}${domain}`);
+      }
+
+      // Final Output
+      const suggestionsArray = Array.from(suggestions);
+      outputDiv.innerHTML = '<strong>Suggested Emails:</strong><br>' + suggestionsArray.map(s => `<div>${s}</div>`).join('');
+    }
+  </script>
+<script>
+    // --- Element Selection ---
+    const questionsSection = document.getElementById('questions-section');
+    const generatorSection = document.getElementById('generator-section');
+    const skipBtn = document.getElementById('skip-btn');
+    const generateBtn = document.getElementById('generate-btn');
+    const nameInput = document.getElementById('name');
+    const domainSelect = document.getElementById('domain');
+    const outputDiv = document.getElementById('output');
+    const checkboxes = document.querySelectorAll('.checkbox-group input[type="checkbox"]');
+    
+    const selectedOptions = new Set();
+
+    // --- Reusable function to switch views ---
+    function moveToGenerator() {
+        questionsSection.style.display = 'none';
+        generatorSection.style.display = 'block';
+    }
+
+    // --- Event Listeners ---
+    skipBtn.addEventListener('click', moveToGenerator);
+    
+    generateBtn.addEventListener('click', generateEmail);
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        if (cb.checked) {
+          selectedOptions.add(cb.value);
+          // Move to the next section as soon as an option is selected
+          moveToGenerator(); 
+        } else {
+          selectedOptions.delete(cb.value);
+        }
+      });
+    });
+    
+    // --- Core Function ---
+    function generateEmail() {
+      const name = nameInput.value.trim().toLowerCase().replace(/\s+/g, ''); // Clean the name
+      const domain = domainSelect.value;
+      
+      if (!name) {
+        outputDiv.innerHTML = 'Please enter a name or brand.';
+        return;
+      }
+
+      const suggestions = new Set(); // Use a Set to avoid duplicates
+
+      const prefixes = ['hello', 'contact', 'the', 'official', 'mail', 'hey'];
+      const suffixes = ['team', 'hq', 'app', 'co', 'desk', 'official'];
+      const separators = ['.', '-', '_'];
+      
+      // Generate suggestions based on selected primary uses
+      if (selectedOptions.size > 0) {
+        selectedOptions.forEach(option => {
+           separators.forEach(sep => {
+               suggestions.add(`${option}${sep}${name}${domain}`);
+               suggestions.add(`${name}${sep}${option}${domain}`);
+           });
+           suggestions.add(`${option}${name}${domain}`);
+        });
+      }
+
+      // Generate a broad list of general-purpose names
+      prefixes.forEach(p => suggestions.add(`${p}.${name}${domain}`));
+      suffixes.forEach(s => suggestions.add(`${name}.${s}${domain}`));
+      
+      // Simple variations
+      suggestions.add(`${name}${domain}`);
+      suggestions.add(`get${name}${domain}`);
+      suggestions.add(`ask${name}${domain}`);
+
+      // Name with numbers
+      const randomNum = Math.floor(Math.random() * 100);
+      suggestions.add(`${name}${randomNum}${domain}`);
+      suggestions.add(`${name}${new Date().getFullYear()}${domain}`);
+      
+      // Split name if it contains parts (e.g., GreenBooks -> green.books)
+      const nameParts = nameInput.value.trim().match(/[A-Z]?[a-z]+/g);
+      if (nameParts && nameParts.length > 1) {
+          const joinedName = nameParts.join('.').toLowerCase();
+          suggestions.add(`${joinedName}${domain}`);
+      }
+
+      // Final Output
+      const suggestionsArray = Array.from(suggestions);
+      outputDiv.innerHTML = '<strong>Suggested Emails:</strong><br>' + suggestionsArray.map(s => `<div>${s}</div>`).join('');
+    }
+  </script>
+</body>
+</html>
+
+
+
+<div style="height:100px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<h3 class="wp-block-heading">💡 How the Tool Works:</h3>
+
+
+
+<ol class="wp-block-list">
+<li><strong>Step 1 – Choose Your Goal</strong><br>Select the purpose of the email: support, sales, personal, info, etc. Or skip this step entirely.</li>
+
+
+
+<li><strong>Step 2 – Add Your Name or Brand</strong><br>Enter a name, business, or keyword that defines your identity.</li>
+
+
+
+<li><strong>Step 3 – Select Your Domain</strong><br>Choose from a list of popular domain suffixes such as <code>@gmail.com</code>, <code>@yourdomain.com</code>, or <code>@startup.io</code>.</li>
+
+
+
+<li><strong>Step 4 – Get Smart Suggestions</strong><br>Instantly receive email ideas combining your input with clever formats, numbers, and professional patterns.</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">You can easily copy your favorite, use it right away, or generate more until you find the perfect one.</p>

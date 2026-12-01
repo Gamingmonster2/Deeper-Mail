@@ -1,0 +1,140 @@
+
+<div style="height:98px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Signature Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&#038;family=Brush+Script+MT&#038;family=Permanent+Marker&#038;display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 500px;
+            margin: auto;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .signature-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #e9f7fe;
+            text-align: left;
+            font-size: 16px;
+            display: none;
+        }
+
+        .signature-box .signature {
+            cursor: pointer;
+            font-size: 30px;
+            margin: 10px 0;
+            transition: 0.3s ease;
+        }
+
+        .signature-box .signature:hover {
+            color: #007bff;
+        }
+
+        .signature1 {
+            font-family: 'Dancing Script', cursive;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .signature2 {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 32px;
+            transform: skew(-10deg);
+            color: #333;
+        }
+
+        .signature3 {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 28px;
+            letter-spacing: 3px;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Create Your Email Signature</h2>
+        <input type="text" id="name" placeholder="Enter your name" oninput="updateSignature()">
+        <input type="email" id="email" placeholder="Enter your email (optional)" oninput="updateSignature()">
+        <button onclick="copySignature()">Copy Signature</button>
+        
+        <div class="signature-box" id="signatureBox">
+            <p class="signature signature1" id="signatureName1"></p>
+            <p class="signature signature2" id="signatureName2"></p>
+            <p class="signature signature3" id="signatureName3"></p>
+        </div>
+    </div>
+
+    <script>
+        function updateSignature() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const signatureBox = document.getElementById('signatureBox');
+            const signatureName1 = document.getElementById('signatureName1');
+            const signatureName2 = document.getElementById('signatureName2');
+            const signatureName3 = document.getElementById('signatureName3');
+
+            const emailDisplay = email ? email : 'your-email@example.com';
+
+            // Update each signature
+            signatureName1.textContent = name || 'Your Name';
+            signatureName2.textContent = name || 'Your Name';
+            signatureName3.textContent = name || 'Your Name';
+
+            // Show signature box if there's content
+            signatureBox.style.display = 'block';
+        }
+
+        function copySignature() {
+            const signatureBox = document.getElementById('signatureBox');
+            const selection = window.getSelection();
+            const range = document.createRange();
+            range.selectNodeContents(signatureBox);
+            selection.removeAllRanges();
+            selection.addRange(range);
+            document.execCommand('copy');
+            alert('Signature copied to clipboard!');
+        }
+    </script>
+</body>
+</html>
+
+
+
+<div style="height:235px" aria-hidden="true" class="wp-block-spacer"></div>

@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Email Analyzer</title>
+    <style>
+        /* Basic CSS for a clean, modern design */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --background-color: #ffffff;
+            --text-color: #212529;
+            --primary-color: #007bff;
+            --border-color: #dee2e6;
+            --result-bg-color: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        main {
+            width: 100%;
+            max-width: 700px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .intro {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 2rem;
+        }
+
+        .disclaimer {
+            font-size: 0.875rem;
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            box-sizing: border-box;
+            margin-bottom: 1rem;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+        
+        #result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: var(--result-bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            text-align: left;
+            min-height: 50px;
+        }
+        
+        #result h3 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <h1>Simple Email Analyzer</h1>
+        <p class="intro">
+            Paste the body of an email below to get a quick summary of its intent.
+            The tool will tell you if it&#8217;s a promotion, a newsletter, or a potential scam.
+        </p>
+
+        <div class="disclaimer">
+            <strong>Important Notice:</strong>
+            <ul>
+                <li><strong>Privacy:</strong> We respect your privacy. All analysis is done in your browser. No email data is sent to our servers or stored anywhere.</li>
+                <li><strong>Responsibility:</strong> Do not use this tool for sensitive work or personal emails. You are solely responsible for the data you paste here.</li>
+                <li><strong>Beta Version:</strong> This tool is currently in beta and under development. The analysis may not always be 100% accurate.</li>
+            </ul>
+        </div>
+
+        <textarea id="emailInput" placeholder="Paste your email content here..."></textarea>
+        
+        <button id="analyzeBtn">Analyze Email</button>
+
+        <div id="result">
+            <h3>Analysis Result:</h3>
+            <p id="resultText">Your summary will appear here.</p>
+        </div>
+    </main>
+
+    <script>
+        // JavaScript for email analysis logic
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const emailInput = document.getElementById('emailInput');
+        const resultText = document.getElementById('resultText');
+
+        // Keyword dictionary for different email categories
+        const keywords = {
+            promotional: {
+                score: 0,
+                words: ['sale', 'discount', 'offer', 'shop now', '% off', 'limited time', 'free shipping', 'coupon', 'save', 'deal', 'clearance', 'last chance', 'exclusive', 'new arrival']
+            },
+            phishing: {
+                score: 0,
+                words: ['urgent action required', 'verify your account', 'account suspended', 'password expired', 'unusual sign-in', 'security alert', 'confirm your identity', 'click here to login', 'dear valued customer', 'winner', 'lottery', 'inheritance', 'congratulations you have won']
+            },
+            newsletter: {
+                score: 0,
+                words: ['newsletter', 'update', 'latest news', 'read more', 'unsubscribe', 'weekly digest', 'our blog', 'in this issue', 'view this email in your browser']
+            },
+            transactional: {
+                score: 0,
+                words: ['receipt', 'invoice', 'order confirmation', 'thank you for your purchase', 'order #', 'shipping confirmation', 'your delivery', 'your booking', 'appointment confirmed']
+            },
+            event: {
+                score: 0,
+                words: ['webinar', 'join us', 'register now', 'live event', "you're invited", 'add to calendar', 'reserve your seat', 'upcoming event']
+            }
+        };
+
+        analyzeBtn.addEventListener('click', () => {
+            let text = emailInput.value.toLowerCase();
+            
+            if (text.trim() === '') {
+                resultText.innerHTML = 'Please paste some email text to analyze.';
+                return;
+            }
+
+            // Reset scores
+            for (let category in keywords) {
+                keywords[category].score = 0;
+            }
+
+            // Calculate scores
+            for (let category in keywords) {
+                for (let word of keywords[category].words) {
+                    if (text.includes(word)) {
+                        keywords[category].score++;
+                    }
+                }
+            }
+            
+            // Find the category with the highest score
+            let topCategory = 'unknown';
+            let maxScore = 0;
+
+            for (let category in keywords) {
+                if (keywords[category].score > maxScore) {
+                    maxScore = keywords[category].score;
+                    topCategory = category;
+                }
+            }
+
+            // Generate the result message
+            let resultMessage = '';
+            if (maxScore === 0) {
+                resultMessage = '<strong>Analysis:</strong> Could not determine the primary intent. This might be a personal or generic email.';
+            } else {
+                switch (topCategory) {
+                    case 'promotional':
+                        resultMessage = '<strong>Analysis:</strong> This appears to be a <strong>Promotional Email</strong>. It likely aims to sell a product or service, mentioning offers, sales, or discounts.';
+                        break;
+                    case 'phishing':
+                        resultMessage = '<strong style="color: red;">Warning:</strong> This email contains phrases commonly used in <strong>Phishing or Scam</strong> attempts. Be extremely cautious about clicking links or providing personal information.';
+                        break;
+                    case 'newsletter':
+                        resultMessage = '<strong>Analysis:</strong> This looks like a standard <strong>Newsletter</strong>, providing updates, articles, or news from a company or organization.';
+                        break;
+                    case 'transactional':
+                        resultMessage = '<strong>Analysis:</strong> This seems to be a <strong>Transactional Email</strong>, such as an order confirmation, receipt, or shipping notice.';
+                        break;
+                    case 'event':
+                        resultMessage = '<strong>Analysis:</strong> This is an <strong>Event Invitation</strong> or a webinar reminder. It asks you to register, join, or save a date.';
+                        break;
+                    default:
+                        resultMessage = '<strong>Analysis:</strong> Could not determine a specific category.';
+                }
+            }
+
+            resultText.innerHTML = resultMessage;
+        });
+    </script>
+
+</body>
+</html>

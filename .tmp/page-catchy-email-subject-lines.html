@@ -1,0 +1,149 @@
+
+<div style="height:73px" aria-hidden="true" class="wp-block-spacer"></div>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Catchy Subject Line Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- التنسيقات -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f7fb;
+      padding: 20px;
+      text-align: center;
+    }
+    .generator {
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .generator h2 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    .generator input {
+      width: 80%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    .generator button {
+      padding: 10px 20px;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .generator button:hover {
+      background: #0056b3;
+    }
+    .results {
+      margin-top: 20px;
+      text-align: left;
+      display: none;
+    }
+    .results ul {
+      list-style: none;
+      padding: 0;
+    }
+    .results li {
+      background: #e0f7fa;
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 4px;
+      position: relative;
+    }
+    .results .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #28a745;
+      color: #fff;
+      border: none;
+      padding: 4px 8px;
+      cursor: pointer;
+      border-radius: 3px;
+      font-size: 14px;
+    }
+    .results .copy-btn:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="generator">
+    <h2>Catchy Subject Line Generator</h2>
+    <p>Enter a keyword and get 10 attention-grabbing email subjects:</p>
+    <input type="text" id="keyword" placeholder="e.g., sale, exclusive, discount">
+    <button id="generate">Generate</button>
+
+    <div class="results" id="results">
+      <h3>Your Subject Lines:</h3>
+      <ul id="list"></ul>
+    </div>
+  </div>
+
+  <!-- جافاسكربت في أسفل الصفحة -->
+  <script>
+    document.getElementById('generate').addEventListener('click', function() {
+      const kw = document.getElementById('keyword').value.trim();
+      if (!kw) {
+        alert('Please enter a keyword.');
+        return;
+      }
+
+      const patterns = [
+        `🔥 Hurry! Get Your ${kw} Today!`,
+        `🚨 Limited Time Offer on ${kw} — Act Now!`,
+        `💥 Special ${kw} Deal Just for You!`,
+        `⏳ Time Is Running Out on ${kw}!`,
+        `🎉 Unlock Exclusive ${kw} Deals!`,
+        `⚡️ Don’t Miss These ${kw} Savings!`,
+        `🎁 Your Personalized ${kw} Awaits!`,
+        `✨ Discover the Best ${kw} Offers!`,
+        `🎯 Target Your ${kw} Goals Today!`,
+        `🚀 Boost Your Business with ${kw}!`
+      ];
+
+      const list = document.getElementById('list');
+      list.innerHTML = '';
+      patterns.forEach(text => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        const btn = document.createElement('button');
+        btn.textContent = 'Copy';
+        btn.className = 'copy-btn';
+        btn.addEventListener('click', () => {
+          navigator.clipboard.writeText(text).then(() => {
+            btn.textContent = 'Copied!';
+            setTimeout(() => btn.textContent = 'Copy', 1000);
+          });
+        });
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+
+      document.getElementById('results').style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
+
+
+
+
+<div style="height:100px" aria-hidden="true" class="wp-block-spacer"></div>

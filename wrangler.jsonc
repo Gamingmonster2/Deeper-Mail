@@ -6,6 +6,20 @@
   "observability": {
     "enabled": true
   },
+  "vars": {
+    "SITE_ID": "deeper-mail",
+    "SITE_NAME": "Deeper Mail",
+    "RATE_LIMIT_MAX": "8",
+    "RATE_LIMIT_WINDOW_MIN": "10",
+    "GOOGLE_CLIENT_ID": ""
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "deeper-mail-inbox",
+      "database_id": "4273094b-685e-4999-abd9-74ed2f8f43cf"
+    }
+  ],
   "assets": {
     "directory": "dist",
     "binding": "ASSETS"

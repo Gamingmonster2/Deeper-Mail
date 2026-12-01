@@ -1,18 +1,37 @@
-import { handleMessageRequest } from '../functions/api/_lib/telegram.mjs';
+import { handleMessageRequest } from '../functions/api/_lib/engine.mjs';
+import { handleAuthGoogle, handleAuthMe, handleAuthLogout, handleBookmarks, handleConfig } from '../functions/api/auth.mjs';
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname.startsWith('/api/')) {
+      const path = url.pathname.replace(/\/+$/, '');
       const routes = {
         '/api/contact': 'contact',
         '/api/feedback': 'feedback',
+        '/api/comments': 'comment',
         '/api/comment': 'comment',
       };
-      const kind = routes[url.pathname.replace(/\/$/, '')];
-      if (kind) return handleMessageRequest({ request, env, kind });
-      return new Response(JSON.stringify({ error: 'Not found' }), { status: 404, headers: { 'content-type': 'application/json' } });
+      const kind = routes[path];
+      if (kind) return handleMessageRequest({ request, env, ctx, kind });
+      if (path === '/api/auth/google') return handleAuthGoogle({ request, env });
+      if (path === '/api/auth/me') return handleAuthMe({ request, env });
+      if (path === '/api/auth/logout') return handleAuthLogout({ request });
+      if (path === '/api/bookmarks') return handleBookmarks({ request, env, method: request.method });
+      if (path === '/api/config') return handleConfig({ env });
+      if (path === '/api/health') {
+        return new Response(JSON.stringify({
+          ok: true,
+          site: env.SITE_NAME || 'Deeper Mail',
+          database: Boolean(env.DB),
+          telegram: Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID),
+        }), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+      }
+      return new Response(JSON.stringify({ error: 'Not found' }), {
+        status: 404,
+        headers: { 'content-type': 'application/json' },
+      });
     }
 
     return env.ASSETS.fetch(request);

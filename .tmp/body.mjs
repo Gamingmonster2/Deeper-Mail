@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const h = fs.readFileSync('.tmp/home.html', 'utf8');
+const b = h.indexOf('<body');
+console.log(h.slice(b, b + 1200));
+console.log('--- after header ---');
+const hidx = h.indexOf('</header>');
+console.log(h.slice(hidx, hidx + 700));
+console.log('--- before footer ---');
+const fidx = h.indexOf('<footer');
+console.log(h.slice(fidx - 500, fidx + 100));

@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+const h = fs.readFileSync('.tmp/home.html', 'utf8');
+const head = h.slice(0, h.indexOf('</head>'));
+const links = [...head.matchAll(/<link[^>]+rel=["']stylesheet["'][^>]*>/g)].map(m => m[0]);
+console.log('STYLESHEETS:');
+console.log(links.join('\n'));
+console.log('\nSCRIPTS:');
+const scripts = [...h.matchAll(/<script[^>]+src=["']([^"']+)["'][^>]*>/g)].map(m => m[1]);
+console.log([...new Set(scripts)].join('\n'));
+console.log('\nINLINE STYLE BLOCKS:');
+const styles = [...h.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)];
+console.log(styles.map((s, i) => `#${i} len=${s[1].length} ${s[0].slice(0, 120)}`).join('\n'));
+const header = fs.readFileSync('.tmp/header.html', 'utf8');
+console.log('\nHEADER IMGS:');
+console.log([...header.matchAll(/<img[^>]+>/g)].map(m => m[0]).join('\n'));
+console.log('\nHEADER LINKS:');
+const ls = [...header.matchAll(/<a [^>]*href=["']([^"']+)["'][^>]*>/g)].map(m => m[1]);
+console.log([...new Set(ls)].join('\n'));

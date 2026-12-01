@@ -1,11 +1,29 @@
-# Copy to .dev.vars locally (never commit) and add the same values as Cloudflare secrets.
-TELEGRAM_BOT_TOKEN=replace-with-bot-token
-TELEGRAM_CHAT_ID=replace-with-your-chat-id
-# Optional: display name shown at the top of Telegram messages for this site
-SITE_NAME=Deeper Mail
-# Optional: topic/thread id inside a Telegram supergroup
-# TELEGRAM_THREAD_ID=123
-# Optional: route different sites to different chats with the same bot
-# SITE_CHAT_IDS={"deeper mail":"123456789","w.com.ly":"987654321"}
-# Optional: enable after adding Turnstile widget to forms
-# TURNSTILE_SECRET_KEY=replace-with-turnstile-secret
+# Copy these names into Cloudflare -> Worker -> Settings -> Variables and Secrets.
+# NEVER commit real values.
+
+# Required for Telegram delivery
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+
+# Optional: one topic/thread per channel (Telegram forum groups)
+TELEGRAM_CONTACT_THREAD_ID=
+TELEGRAM_FEEDBACK_THREAD_ID=
+TELEGRAM_COMMENT_THREAD_ID=
+# Fallback topic for all channels
+TELEGRAM_THREAD_ID=
+
+# Optional: route each site to a different chat with the same bot
+# JSON: {"deeper-mail":"123456789","other-site":"-1001234567890"}
+SITE_CHAT_IDS=
+
+# Optional Cloudflare Turnstile (only enforced when a token is submitted)
+TURNSTILE_SECRET_KEY=
+TURNSTILE_SITE_KEY=
+
+# Google Sign-In (public client id can also live in wrangler.jsonc vars)
+# Create it in Google Cloud -> APIs & Services -> Credentials -> OAuth client ID (Web)
+# Authorized JavaScript origins: https://deeper-mail.safealigoog.workers.dev and https://deepermail.com
+GOOGLE_CLIENT_ID=
+
+# Required for Google Sign-In sessions (any long random string, e.g. openssl rand -hex 32)
+SESSION_SECRET=
