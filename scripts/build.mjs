@@ -22,6 +22,7 @@ const site = {
 const catById = new Map(categories.map(c => [c.id, c]));
 const userById = new Map(users.map(u => [u.id, u]));
 const mediaById = new Map(media.map(m => [m.id, m]));
+const authorAvatar = { 1: '/assets/authors/sam.jpg', 2: '/assets/authors/alex.jpg' };
 
 function mediaUrl(id) {
   const m = mediaById.get(id);
@@ -102,6 +103,15 @@ form input,form textarea{width:100%;padding:.8rem;border:1px solid #cfdbe7;borde
 form label{display:block;margin:.6rem 0 .3rem;font-weight:600}
 form button{margin-top:1rem}
 .notice{padding:1rem;border-radius:8px;background:var(--p8);color:var(--p4)}
+.glass-cover{position:relative;border-radius:16px;overflow:hidden;margin:1.5rem 0}
+.glass-cover img{width:100%;height:360px;object-fit:cover;display:block}
+.glass-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.28);border-radius:16px;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);pointer-events:none}
+.glass-cover .glass-caption{position:absolute;left:1rem;bottom:1rem;background:rgba(25,35,49,.45);color:#fff;padding:.45rem .8rem;border-radius:999px;font-size:.85rem;backdrop-filter:blur(8px)}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin:2rem 0}
+.tool-card{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(239,244,249,.92));border:1px solid rgba(11,99,169,.12);border-radius:16px;padding:1.25rem;box-shadow:0 8px 30px rgba(25,35,49,.04)}
+.tool-card h3{margin:.25rem 0 .5rem;font-family:"Playfair Display",Georgia,serif;color:var(--p3)}
+.tool-card p{margin:0 0 .75rem;color:var(--p5)}
+.tool-tag{display:inline-block;background:var(--p7);color:var(--p2);padding:.2rem .55rem;border-radius:999px;font-size:.75rem;font-weight:600;margin-bottom:.5rem}
 .floating-feedback{position:fixed;right:1rem;bottom:1rem;z-index:50;font-family:inherit}
 .floating-feedback>summary{list-style:none;background:var(--p1);color:#fff;padding:.85rem 1.1rem;border-radius:999px;cursor:pointer;box-shadow:0 8px 24px rgba(11,99,169,.25);font-weight:600}
 .floating-feedback>summary::-webkit-details-marker{display:none}
@@ -160,8 +170,9 @@ function layout({ title, description = site.description, canonicalPath = '/', bo
     <div class="container nav">
       <a class="brand" href="/">${esc(site.name)}</a>
       <nav class="menu" aria-label="Main">
-        <a href="/contact/">Contact</a>
+        <a href="/tools/">Tools</a>
         <a href="/blog/">Blog</a>
+        <a href="/contact/">Contact</a>
         <a href="/faq/">FAQ</a>
       </nav>
     </div>
@@ -271,11 +282,15 @@ function postBody(post) {
   const alt = esc(title);
   const contentHtml = rewriteContent(post.content?.rendered || '');
   const contentHasImg = /<img[^>]+src=/.test(contentHtml);
+  const avatar = author ? authorAvatar[author.id] : null;
   return `<main class="container">
     <article class="content prose">
       <div>${cats.map(c=>`<a class="badge" href="${esc(slugFromLink(c.link))}/">${esc(c.name)}</a>`).join('')}</div>
       <h1 class="post-title">${post.title?.rendered || ''}</h1>
-      <div class="meta">${esc(fmtDate(post.date))}${author ? ` · By ${esc(author.name)}` : ''}</div>
+      <div class="meta" style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+        ${avatar ? `<img src="${esc(avatar)}" alt="${esc(author?.name||'Author')}" width="36" height="36" style="width:36px;height:36px;border-radius:50%;object-fit:cover">` : ''}
+        <span>${esc(fmtDate(post.date))}${author ? ` · By ${esc(author.name)}` : ''}</span>
+      </div>
       ${img && !contentHasImg ? `<img src="${esc(img)}" alt="${alt}" style="width:100%;max-height:460px;object-fit:cover;border-radius:12px;margin:0 0 1.5rem">` : ''}
       ${contentHtml}
     </article>
@@ -344,6 +359,41 @@ const postsSorted = [...posts].sort((a,b)=>new Date(b.date)-new Date(a.date));
 const blogBody = `<main class="container"><section class="content prose"><h1 class="page-title">Blog</h1>${blogPage?.content?.rendered || ''}</section><section class="grid" style="margin:2rem 0">${postsSorted.map(renderPostCard).join('')}</section></main>`;
 writeRoute('/blog', layout({ title: `Blog - ${site.name}`, canonicalPath: '/blog', body: blogBody }));
 
+// Tools
+const tools = [
+  { tag:'Generator', title:'AI Email Name Generator', desc:'Generate professional or creative email name ideas for brands, creators, and businesses.', href:'/email-name-generator/', cta:'Open tool' },
+  { tag:'Generator', title:'Free Email Name Generator', desc:'Create clean, brand-ready email names in seconds with niche and style options.', href:'/free-email-name-generator/', cta:'Open tool' },
+  { tag:'Generator', title:'Business Email Address Ideas', desc:'Generate business email address ideas you can use with your domain or provider.', href:'/free-email-name-generator-tool/', cta:'Open tool' },
+  { tag:'Analyzer', title:'Instant Email Content Analyzer', desc:'Analyze subject lines and email copy for clarity, tone, and spam triggers.', href:'/instant-email-content-analyzer/', cta:'Open tool' },
+  { tag:'Copy', title:'Catchy Email Subject Lines', desc:'Generate subject line ideas that improve opens while staying natural and relevant.', href:'/catchy-email-subject-lines/', cta:'Open tool' },
+  { tag:'Branding', title:'Email Signature Generator', desc:'Create a professional email signature with clean layout and contact details.', href:'/free-online-email-signature-generator-create-professional-signatures-in-seconds/', cta:'Open tool' },
+  { tag:'Library', title:'Audio Library for Email Marketing', desc:'Browse audio resources to enhance campaigns, learning, and content workflows.', href:'/audio-library-for-email-marketing/', cta:'Browse library' },
+  { tag:'Deliverability', title:'Email Spam Word Checker', desc:'Scan your copy for risky words and improve inbox placement before sending.', href:'/contact/', cta:'Coming soon' },
+  { tag:'Testing', title:'Subject Line A/B Tester', desc:'Compare two subject lines and predict which one is likely to perform better.', href:'/contact/', cta:'Coming soon' },
+  { tag:'Planning', title:'Email Campaign Calendar', desc:'Plan newsletters, promotions, and follow-ups with a simple campaign timeline.', href:'/contact/', cta:'Coming soon' },
+  { tag:'Templates', title:'Cold Email Template Builder', desc:'Build outreach emails with proven structures for B2B and partnership campaigns.', href:'/contact/', cta:'Coming soon' },
+  { tag:'Optimization', title:'Email CTA Generator', desc:'Create clear calls-to-action for newsletters, sales emails, and onboarding flows.', href:'/contact/', cta:'Coming soon' },
+  { tag:'Analytics', title:'Email Open Rate Benchmark', desc:'Compare your open and click rates against common email marketing benchmarks.', href:'/contact/', cta:'Coming soon' },
+  { tag:'List', title:'Email List Cleaning Checklist', desc:'A practical checklist to reduce bounces, remove inactive contacts, and protect deliverability.', href:'/contact/', cta:'Coming soon' },
+  { tag:'Compliance', title:'GDPR Email Consent Checklist', desc:'Review consent, unsubscribe, and data-handling basics for compliant email marketing.', href:'/contact/', cta:'Coming soon' },
+];
+const toolsBody = `<main class="container">
+  <section class="content prose">
+    <p class="badge">Free Resources</p>
+    <h1 class="page-title">Email Marketing Tools</h1>
+    <p>Use these free email marketing tools to write better emails, generate names, improve deliverability, and plan campaigns. We are actively expanding this toolbox with new utilities.</p>
+  </section>
+  <section class="tools-grid">
+    ${tools.map(t => `<article class="tool-card"><span class="tool-tag">${esc(t.tag)}</span><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p><a class="btn" href="${esc(t.href)}">${esc(t.cta)}</a></article>`).join('')}
+  </section>
+  <section class="content prose">
+    <h2>Need a custom tool?</h2>
+    <p>Tell us what email marketing tool would help your workflow. We prioritize tools based on user feedback.</p>
+    <p><a class="btn" href="/contact/">Request a tool</a></p>
+  </section>
+</main>`;
+writeRoute('/tools', layout({ title: `Email Marketing Tools - ${site.name}`, description: 'Free email marketing tools: name generators, subject lines, analyzers, signature generator, and more.', canonicalPath: '/tools', body: toolsBody }));
+
 // Categories
 for (const cat of categories) {
   const p = slugFromLink(cat.link);
@@ -361,7 +411,7 @@ for (const u of users) {
 }
 
 // Sitemap (simple)
-const urls = ['/', '/blog/', ...pages.filter(p=>p.slug!=='home').map(p=>slugFromLink(p.link)+'/'), ...posts.map(p=>slugFromLink(p.link)+'/'), ...categories.map(c=>slugFromLink(c.link)+'/'), ...users.map(u=>slugFromLink(u.link)+'/')];
+const urls = ['/', '/tools/', '/blog/', ...pages.filter(p=>p.slug!=='home').map(p=>slugFromLink(p.link)+'/'), ...posts.map(p=>slugFromLink(p.link)+'/'), ...categories.map(c=>slugFromLink(c.link)+'/'), ...users.map(u=>slugFromLink(u.link)+'/')];
 const uniq = [...new Set(urls)].map(u => u.startsWith('/') ? u : '/' + u).map(u => u.replace(/\/+$/, '/') );
 const sm = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${uniq.map(u=>`  <url><loc>${site.url}${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), sm, 'utf8');
