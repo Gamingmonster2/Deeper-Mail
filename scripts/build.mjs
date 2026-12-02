@@ -34,7 +34,7 @@ const site = {
 const catById = new Map(categories.map(c => [c.id, c]));
 const userById = new Map(users.map(u => [u.id, u]));
 const mediaById = new Map(media.map(m => [m.id, m]));
-const authorAvatar = { 1: '/assets/authors/sam.jpg', 2: '/assets/authors/alex.jpg' };
+const authorAvatar = { 1: '/assets/authors/sam.jpg', 2: '/assets/authors/alex-v2.jpg' };
 
 // Pages whose titles/descriptions were intentionally improved for 2025/2026 search intent.
 const improvedSlugs = new Set([
