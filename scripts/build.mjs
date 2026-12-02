@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { newTools, newToolRoutes } from './tools.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
@@ -303,6 +304,30 @@ html,body{overflow-x:clip}
 .tool-card .button,.tool-card .btn{display:inline-block;background:#0b63a9;color:#fff;padding:.65rem 1rem;border-radius:6px;font-weight:600;text-decoration:none}
 .tool-card .button:hover,.tool-card .btn:hover{background:#084779;color:#fff}
 .tool-soon{display:inline-block;color:#496089;font-weight:600;font-size:.9rem}
+.dm-bilingual-note{text-align:center;color:#496089;font-size:.92rem;margin:0 0 .75rem}
+.dm-tool{max-width:760px;margin:1.5rem 0;background:#f7fafd;border:1px solid #e2eaf2;border-radius:14px;padding:1.25rem}
+.dm-tool label{display:block;font-weight:600;margin:.75rem 0 .3rem;color:#192331}
+.dm-tool input[type=text],.dm-tool input[type=number],.dm-tool input[type=date],.dm-tool select,.dm-tool textarea{width:100%;max-width:100%;padding:.7rem .8rem;border:1px solid #cfdbe7;border-radius:8px;font:inherit;background:#fff}
+.dm-tool textarea{min-height:130px;resize:vertical}
+.dm-tool input[type=checkbox]{width:auto;margin:.3rem 0 0;flex:0 0 auto}
+.dm-tool button{background:#0b63a9;color:#fff;border:0;border-radius:8px;padding:.7rem 1.2rem;font-weight:600;cursor:pointer;margin-top:.9rem}
+.dm-tool button:hover{background:#084779}
+.dm-tool button.secondary{background:#e8f0f8;color:#084779}
+.dm-tool button.dm-copy{background:#e8f0f8;color:#084779;padding:.35rem .7rem;margin:0 0 0 .5rem;font-size:.85rem}
+.dm-tool .dm-out{margin-top:1rem}
+.dm-tool .dm-card{background:#fff;border:1px solid #e2eaf2;border-radius:10px;padding:1rem;margin-top:.75rem}
+.dm-tool .dm-score{font-size:2rem;font-weight:700;line-height:1.1}
+.dm-tool .dm-score span{margin-left:.4rem}
+.dm-tool .dm-good{color:#1a7f37}.dm-tool .dm-warn{color:#9a6700}.dm-tool .dm-bad{color:#c0231f}
+.dm-tool .dm-chip{display:inline-block;background:#eef4fa;border-radius:999px;padding:.15rem .55rem;margin:.15rem .2rem 0;font-size:.85rem}
+.dm-tool .dm-chip.bad{background:#fde8e7;color:#c0231f}
+.dm-tool .dm-chip.warn{background:#fff4d6;color:#9a6700}
+.dm-tool ul.dm-list{list-style:none;padding:0;margin:.5rem 0}
+.dm-tool ul.dm-list li{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem 0;border-bottom:1px solid #eef2f6}
+.dm-tool .dm-progress{height:10px;background:#e6eef6;border-radius:999px;overflow:hidden;margin:.6rem 0}
+.dm-tool .dm-progress>span{display:block;height:100%;background:#0b63a9;transition:width .25s}
+.dm-tool .dm-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:560px){.dm-tool .dm-row{grid-template-columns:1fr}}
 .floating-feedback{position:fixed;right:1rem;bottom:1rem;z-index:50;font-family:inherit}
 .floating-feedback>summary{list-style:none;background:#0b63a9;color:#fff;padding:.85rem 1.1rem;border-radius:999px;cursor:pointer;box-shadow:0 8px 24px rgba(11,99,169,.25);font-weight:600}
 .floating-feedback>summary::-webkit-details-marker{display:none}
@@ -409,7 +434,7 @@ function kadenceFooter() {
     <div class="site-footer-middle-section-3 site-footer-section"><div class="footer-widget-area widget-area"><div class="footer-widget-area-inner site-info-inner"><section class="widget widget_block"><h2 class="wp-block-heading">Categories</h2></section><section class="widget widget_block widget_categories"><ul class="wp-block-categories-list">${categories.map(c => `<li class="cat-item"><a href="${hrefOf(routeOf(c.link))}">${esc(c.name)}</a></li>`).join('')}</ul></section></div></div></div>
     <div class="site-footer-middle-section-4 site-footer-section"><div class="footer-widget-area widget-area"><div class="footer-widget-area-inner site-info-inner"><section class="widget widget_block"><h2 class="wp-block-heading">Free tools</h2></section><section class="widget widget_block widget_text"><ul class="wp-block-categories-list"><li><a href="/email-name-generator/">Email Name Generator</a></li><li><a href="/free-email-name-generator/">Free Email Name Generator</a></li><li><a href="/catchy-email-subject-lines/">Subject Line Generator</a></li><li><a href="/instant-email-content-analyzer/">Content Analyzer</a></li><li><a href="/tools/">All email tools</a></li></ul></section></div></div></div>
   </div></div></div></div>
-  <div class="site-bottom-footer-wrap site-footer-row-container site-footer-focus-item site-footer-row-layout-standard"><div class="site-footer-row-container-inner"><div class="site-container"><div class="site-bottom-footer-inner-wrap site-footer-row site-footer-row-columns-2 site-footer-row-column-layout-equal">
+  <div class="site-bottom-footer-wrap site-footer-row-container site-footer-focus-item site-footer-row-layout-standard"><div class="site-footer-row-container-inner"><div class="site-container"><p class="dm-bilingual-note">🌐 We're working on making this site bilingual — English and Arabic coming soon.</p><div class="site-bottom-footer-inner-wrap site-footer-row site-footer-row-columns-2 site-footer-row-column-layout-equal">
     <div class="site-footer-bottom-section-1 site-footer-section"><div class="footer-widget-area site-info"><div class="footer-widget-area-inner site-info-inner"><div class="footer-html"><div class="footer-html-inner"><p>Deeper Mail - All Rights Reserved © ${new Date().getFullYear()}</p></div></div></div></div></div>
     <div class="site-footer-bottom-section-2 site-footer-section"><div class="footer-widget-area site-info"><div class="footer-widget-area-inner site-info-inner"><div class="footer-html"><div class="footer-html-inner"><p><a href="/privacy-policy/">Privacy Policy</a> &middot; <a href="/about/">About</a> &middot; <a href="/our-mission/">Our Mission</a> &middot; <a href="/contact/">Contact</a></p></div></div></div></div></div>
   </div></div></div></div>
@@ -531,7 +556,7 @@ const authJs = `
         window.google.accounts.id.renderButton(el, {
           type: 'standard', shape: 'rectangular', theme: 'outline', text: 'signin_with',
           size: el.classList.contains('account-signin') ? 'large' : 'medium', logo_alignment: 'left',
-          width: el.dataset.width ? Number(el.dataset.width) : 230,
+          width: el.dataset.width ? Number(el.dataset.width) : 230, locale: 'en',
         });
       } catch (e) { /* ignore */ }
     });
@@ -635,7 +660,7 @@ const authJs = `
       };
       if (!document.getElementById('gsi-client')) {
         var s = document.createElement('script');
-        s.src = 'https://accounts.google.com/gsi/client';
+        s.src = 'https://accounts.google.com/gsi/client?hl=en';
         s.id = 'gsi-client';
         s.async = true;
         s.defer = true;
@@ -1287,14 +1312,14 @@ const tools = [
   { tag: 'Copy', title: 'Catchy Email Subject Lines', desc: 'Generate subject line ideas that improve opens while staying natural and relevant.', href: '/catchy-email-subject-lines/', cta: 'Open tool' },
   { tag: 'Branding', title: 'Email Signature Generator', desc: 'Create a professional email signature with clean layout and contact details.', href: '/free-online-email-signature-generator-create-professional-signatures-in-seconds/', cta: 'Open tool' },
   { tag: 'Library', title: 'Audio Library for Email Marketing', desc: 'Browse audio resources to enhance campaigns, learning, and content workflows.', href: '/audio-library-for-email-marketing/', cta: 'Browse library' },
-  { tag: 'Deliverability', title: 'Email Spam Word Checker', desc: 'Scan your copy for risky words and improve inbox placement before sending.', href: '', cta: 'Coming soon' },
-  { tag: 'Testing', title: 'Subject Line A/B Tester', desc: 'Compare two subject lines and predict which one is likely to perform better.', href: '', cta: 'Coming soon' },
-  { tag: 'Planning', title: 'Email Campaign Calendar', desc: 'Plan newsletters, promotions, and follow-ups with a simple campaign timeline.', href: '', cta: 'Coming soon' },
-  { tag: 'Templates', title: 'Cold Email Template Builder', desc: 'Build outreach emails with proven structures for B2B and partnership campaigns.', href: '', cta: 'Coming soon' },
-  { tag: 'Optimization', title: 'Email CTA Generator', desc: 'Create clear calls-to-action for newsletters, sales emails, and onboarding flows.', href: '', cta: 'Coming soon' },
-  { tag: 'Analytics', title: 'Email Open Rate Benchmark', desc: 'Compare your open and click rates against common email marketing benchmarks.', href: '', cta: 'Coming soon' },
-  { tag: 'List', title: 'Email List Cleaning Checklist', desc: 'A practical checklist to reduce bounces, remove inactive contacts, and protect deliverability.', href: '', cta: 'Coming soon' },
-  { tag: 'Compliance', title: 'GDPR Email Consent Checklist', desc: 'Review consent, unsubscribe, and data-handling basics for compliant email marketing.', href: '', cta: 'Coming soon' },
+  { tag: 'Deliverability', title: 'Email Spam Word Checker', desc: 'Scan your copy for risky words and improve inbox placement before sending.', href: '/email-spam-word-checker/', cta: 'Open tool' },
+  { tag: 'Testing', title: 'Subject Line A/B Tester', desc: 'Compare two subject lines and predict which one is likely to perform better.', href: '/subject-line-ab-tester/', cta: 'Open tool' },
+  { tag: 'Planning', title: 'Email Campaign Calendar', desc: 'Plan newsletters, promotions, and follow-ups with a simple campaign timeline.', href: '/email-campaign-calendar/', cta: 'Open tool' },
+  { tag: 'Templates', title: 'Cold Email Template Builder', desc: 'Build outreach emails with proven structures for B2B and partnership campaigns.', href: '/cold-email-template-builder/', cta: 'Open tool' },
+  { tag: 'Optimization', title: 'Email CTA Generator', desc: 'Create clear calls-to-action for newsletters, sales emails, and onboarding flows.', href: '/email-cta-generator/', cta: 'Open tool' },
+  { tag: 'Analytics', title: 'Email Open Rate Benchmark', desc: 'Compare your open and click rates against common email marketing benchmarks.', href: '/email-open-rate-benchmark/', cta: 'Open tool' },
+  { tag: 'List', title: 'Email List Cleaning Checklist', desc: 'A practical checklist to reduce bounces, remove inactive contacts, and protect deliverability.', href: '/email-list-cleaning-checklist/', cta: 'Open tool' },
+  { tag: 'Compliance', title: 'GDPR Email Consent Checklist', desc: 'Review consent, unsubscribe, and data-handling basics for compliant email marketing.', href: '/gdpr-email-consent-checklist/', cta: 'Open tool' },
 ];
 const toolsBody = `<main id="inner-wrap" class="wrap kt-clear" role="main"><div id="primary" class="content-area"><div class="content-container site-container"><div id="main" class="site-main"><div class="content-wrap"><article class="entry content-bg single-entry"><div class="entry-content-wrap"><div class="entry-content single-content">
   <p class="badge" style="display:inline-block;background:#dce8f4;color:#084779;padding:.2rem .6rem;border-radius:999px;font-size:.85rem;font-weight:600">Free Resources</p>
@@ -1314,6 +1339,20 @@ writeRoute('/tools', layout({
   activeRoute: '/tools/',
   route: '/tools',
 }));
+
+/* Extra standalone tools */
+for (const tool of newTools) {
+  const route = '/' + tool.slug;
+  const main = `<main id="inner-wrap" class="wrap kt-clear" role="main"><div id="primary" class="content-area"><div class="content-container site-container"><div id="main" class="site-main"><div class="content-wrap"><article class="entry content-bg single-entry"><div class="entry-content-wrap"><div class="entry-content single-content">${tool.body}</div></div></article></div></div></div></div></main>`;
+  writeRoute(route, layout({
+    meta: seoFor(route, tool.seoTitle || tool.title, tool.description),
+    body: main,
+    bodyClass: 'wp-singular page page-template-default footer-on-bottom link-style-standard content-title-style-hide content-width-narrow content-style-boxed content-vertical-padding-hide',
+    activeRoute: '/tools/',
+    route,
+    scripts: tool.js ? `<script>(${tool.js.toString()})();</script>` : '',
+  }));
+}
 
 /* Account page (Google sign-in) */
 const accountBody = `<main id="inner-wrap" class="wrap kt-clear" role="main"><div id="primary" class="content-area"><div class="content-container site-container"><div id="main" class="site-main"><div class="content-wrap"><article class="entry content-bg single-entry"><div class="entry-content-wrap"><div class="entry-content single-content">
@@ -1405,7 +1444,7 @@ writeRoute('/search', layout({
 }));
 
 /* Sitemap */
-const smRoutes = ['/', '/tools/', '/blog/', ...pages.filter(p => !['home', 'blog', 'community', 'privacy-policy-for-deeper-mail'].includes(p.slug)).map(p => routeOf(p.link)), ...posts.map(p => routeOf(p.link)), ...categories.map(c => routeOf(c.link)), ...users.map(u => routeOf(u.link))];
+const smRoutes = ['/', '/tools/', '/blog/', ...newToolRoutes, ...pages.filter(p => !['home', 'blog', 'community', 'privacy-policy-for-deeper-mail'].includes(p.slug)).map(p => routeOf(p.link)), ...posts.map(p => routeOf(p.link)), ...categories.map(c => routeOf(c.link)), ...users.map(u => routeOf(u.link))];
 const uniq = [...new Set(smRoutes)].map(r => r.replace(/\/+$/, '') || '/').filter(r => r && r !== '/search' && r !== '/account');
 const lastmodFor = (route) => {
   const post = posts.find(p => routeOf(p.link) === route);
