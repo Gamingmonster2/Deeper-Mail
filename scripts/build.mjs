@@ -17,6 +17,11 @@ try { seo = readJson('seo.json'); } catch { seo = {}; }
 let pageCss = {};
 try { pageCss = readJson('page-css.json'); } catch { pageCss = {}; }
 
+// Google Search Console verification code, injected at build time so the meta
+// tag is part of the static HTML (reliable for crawlers, unlike client-side JS).
+// Usage: GOOGLE_SITE_VERIFICATION=xxxx node scripts/build.mjs
+const siteVerification = (process.env.GOOGLE_SITE_VERIFICATION || '').replace(/[^A-Za-z0-9_\-]/g, '');
+
 const site = {
   name: 'Deeper Mail',
   url: 'https://deepermail.com',
@@ -596,6 +601,18 @@ const authJs = `
   function loadConfig() {
     fetch('/api/config').then(function (r) { return r.json(); }).then(function (cfg) {
       state.clientId = cfg.googleClientId || '';
+      // Google Analytics (GA4): injected client-side because the Worker is
+      // bypassed for cached static assets.
+      if (cfg.gaMeasurementId && !window.dataLayer) {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', cfg.gaMeasurementId);
+        var gs = document.createElement('script');
+        gs.async = true;
+        gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.gaMeasurementId);
+        document.head.appendChild(gs);
+      }
       if (!state.clientId) { refreshUi(); return; }
       window.onGoogleLibraryLoad = function () {
         state.gisReady = true;
@@ -653,6 +670,7 @@ function layout({ meta, body, bodyClass = 'wp-singular', activeRoute = '', route
   <title>${esc(meta.title)}</title>
   <meta name="description" content="${esc(meta.description)}">
   <meta name="robots" content="${esc(meta.robots)}">
+  ${siteVerification ? `<meta name="google-site-verification" content="${siteVerification}">` : ''}
   <link rel="canonical" href="${esc(meta.canonical)}">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="${esc(meta.type || 'website')}">

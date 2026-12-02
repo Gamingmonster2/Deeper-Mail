@@ -11,7 +11,8 @@
     "SITE_NAME": "Deeper Mail",
     "RATE_LIMIT_MAX": "8",
     "RATE_LIMIT_WINDOW_MIN": "10",
-    "GOOGLE_CLIENT_ID": "466646972804-n3qdg8eq955apvl23ntk2se9kuh43ec9.apps.googleusercontent.com"
+    "GOOGLE_CLIENT_ID": "466646972804-n3qdg8eq955apvl23ntk2se9kuh43ec9.apps.googleusercontent.com",
+    "GA_MEASUREMENT_ID": ""
   },
   "d1_databases": [
     {

@@ -206,5 +206,6 @@ export function handleConfig({ env }) {
   return json({
     googleClientId: env.GOOGLE_CLIENT_ID || '',
     turnstileSiteKey: env.TURNSTILE_SITE_KEY || '',
+    gaMeasurementId: env.GA_MEASUREMENT_ID || '',
   });
 }
