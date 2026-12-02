@@ -47,6 +47,10 @@ const improvedSlugs = new Set([
 
 // Explicit metadata overrides for pages that were weak or tool pages rebuilt as standalone tools.
 const metaOverrides = {
+  '/': {
+    title: 'Improve Your Email Marketing',
+    description: 'Improve your email marketing. Discover platforms that prioritize user experience and make managing your campaigns easy and breeze.',
+  },
   '/free-email-name-generator/': {
     title: 'Free Email Name Generator: Create Professional Email Names',
     description: 'Generate professional sender names and email handles in seconds. Free email name generator with styles, brand options, and copy-ready results.',
@@ -131,7 +135,8 @@ function rewriteContent(html = '') {
     .replace(/https?:\/\/(?:www\.)?deepermail\.com\/wp-includes\//g, '/wp-includes/')
     .replace(/https?:\/\/(?:www\.)?deepermail\.com\/wp-content\/litespeed\//g, '/wp-content/litespeed/')
     .replace(/https?:\/\/(?:www\.)?deepermail\.com/g, '')
-    .replace(/https?:\/\/deepermail\.com/g, '');
+    .replace(/https?:\/\/deepermail\.com/g, '')
+    .replace(/\/forums\/[^"'\s>]*/g, '/contact/');
 }
 
 function routeOf(link) {
@@ -547,6 +552,7 @@ const authJs = `
     if (!state.user && state.clientId) renderButtons();
   }
   function renderButtons() {
+    if (!state.gisReady) return;
     if (!window.google || !window.google.accounts || !state.clientId) return;
     signInButtons().forEach(function (el) {
       if (el.classList.contains('rendered')) return;
@@ -1170,6 +1176,8 @@ fs.writeFileSync(path.join(dist, '_redirects'), `/community/ /contact/ 301
 /wp-signup.php* /contact/ 301
 /feed/ /sitemap.xml 301
 /comments/feed/ /sitemap.xml 301
+/forums/ /contact/ 301
+/forums/* /contact/ 301
 `, 'utf8');
 
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *
